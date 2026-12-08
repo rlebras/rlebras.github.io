@@ -102,11 +102,10 @@ conf_fullname_map = {
     'AKBC': 'Automated Knowledge Base Construction',
     'CompSust': 'International Conference on Computational Sustainability',
     'CP': 'International Conference on Principles and Practice of Constraint Programming',
-    'CP-AI-OR': 'International Conference on Integration of Artificial Intelligence and Operations Research Techniques in Constraint Programming',
+    'CPAIOR': 'International Conference on Integration of Artificial Intelligence and Operations Research Techniques in Constraint Programming',
     'CVPR': 'Conference on Computer Vision and Pattern Recognition',
     'IAAI': 'Conference on Innovative Applications of Artificial Intelligence',
     'IJCAI': 'International Joint Conference on Artificial Intelligence',
-    'J Econ Behav Organ.': 'The Journal of Economic Behavior and Organization',
     'EMNLP': 'Empirical Methods in Natural Language Processing',
     'Findings of EMNLP': 'Empirical Methods in Natural Language Processing',
     'HCOMP': 'AAAI Conference on Human Computation and Crowdsourcing',
@@ -117,20 +116,29 @@ conf_fullname_map = {
     'NeurIPS Datasets and Benchmarks Track': 'Conference on Neural Information Processing Systems',
     'SAT': 'International Conference on Theory and Applications of Satisfiability Testing',
     'SemEval-NAACL': 'North American Chapter of the Association for Computational Linguistics',
-    'The VLDB Journal': 'The International Journall on Very Large Data Bases',
+    'The VLDB Journal': 'The International Journal on Very Large Data Bases',
     'VLDB': 'International Conference on Very Large Data Bases',
     'NIPS Workshop (HCSCS)': 'Human Computation for Science and Computational Sustainability NIPS Workshop',
     'CPAIOR Workshop (CROCS)': 'International Workshop on Constraint Reasoning and Optimization for Computational Sustainability',
 }
 
 conf_shortname_map = {
+    'Nature Machine Intelligence': 'Nature MI',
+    'Communications of the ACM': 'CACM',
+    'The Journal of Economic Behavior and Organization': 'JEBO',
+    'ACS Combinatorial Science': 'ACS Comb. Sci.',
+    'The VLDB Journal': 'VLDB J.',
+    'COLM Workshop on Efficient Reasoning': 'COLM Workshop',
+    'NIPS Workshop (HCSCS)': 'NIPS Workshop',
+    'CPAIOR Workshop (CROCS)': 'CPAIOR Workshop',
+    'Transactions on Machine Learning Research': 'TMLR',
     'NeurIPS Datasets and Benchmarks Track': 'NeurIPS',
     'SemEval-NAACL': 'NAACL',
     'Findings of EMNLP': 'EMNLP',
     'Findings of ACL': 'ACL'
 }
 
-journals = ['The VLDB Journal', 'J Econ Behav Organ.', 'Nature Machine Intelligence', 'Transactions on Machine Learning Research', 'Communications of the ACM', 'AI Magazine', 'ACS Combinatorial Science']
+journals = ['The VLDB Journal', 'The Journal of Economic Behavior and Organization', 'Nature Machine Intelligence', 'Transactions on Machine Learning Research', 'Communications of the ACM', 'AI Magazine', 'ACS Combinatorial Science']
 
 # Short venue names used by the filter chips on the publications page.
 # Venues not listed here use getConfShortName(conf).
@@ -138,10 +146,9 @@ venue_filter_map = {
     'Transactions on Machine Learning Research': 'TMLR',
     'Nature Machine Intelligence': 'Nature MI',
     'Communications of the ACM': 'CACM',
-    'J Econ Behav Organ.': 'JEBO',
+    'The Journal of Economic Behavior and Organization': 'JEBO',
     'The VLDB Journal': 'VLDB',
     'ACS Combinatorial Science': 'ACS Comb. Sci.',
-    'CP-AI-OR': 'CPAIOR',
     'COLM Workshop on Efficient Reasoning': 'COLM',
     'NIPS Workshop (HCSCS)': 'NeurIPS',
     'CPAIOR Workshop (CROCS)': 'CPAIOR',

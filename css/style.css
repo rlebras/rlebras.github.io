@@ -2172,3 +2172,19 @@ a.cv-btn:hover, a.cv-btn:focus-visible {
 		padding-left: 66px;
 	}
 }
+
+/* Venue tag on publication cards: soft lavender in the site's accent colour
+   (replaces Bootstrap's green .label-success) */
+.pitems .pubcite .label-success {
+	display: inline-block;
+	padding: 1px 6px;
+	font-size: 10px;
+	font-weight: 600;
+	line-height: 14px;
+	letter-spacing: 0.02em;
+	vertical-align: 1px;
+	color: #5c61e6;
+	background: #eef0fe;
+	border: 1px solid #dcdffc;
+	border-radius: 4px;
+}
