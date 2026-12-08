@@ -306,17 +306,11 @@ $(document).ready(function(){
 	++++++++++++++++++++++++++++++++++++++*/
 	
 	
-	$('div#pub-grid').mixitup({
-		layoutMode: 'list',
-		easing : 'snap',
-		transitionSpeed :600,
-		onMixEnd: function(){
-			$(".tooltips").tooltip();
-		}
-	}).on('click','div.pubmain',function(){
-		var $this = $(this), 
+	$('div#pub-grid').on('click','div.pubmain',function(e){
+		var $this = $(this),
 			$item = $this.closest(".item");
-		
+		if ($(e.target).closest('a.pubcollapse').length) e.preventDefault();
+
 		$item.find('div.pubdetails').slideToggle(function(){
 			$this.children("i").toggleClass('icon-collapse-alt icon-expand-alt');
 		},function(){
@@ -356,14 +350,308 @@ $(document).ready(function(){
 		}
 	});
 
-	$( '#cd-dropdown' ).dropdownit( {
-		gutter : 0
-	} );
+	/*++++++++++++++++++++++++++++++++++++
+		Publications filters: type, venue, award, year range, sort
+		(cards carry data-type / data-venue / data-award / data-year)
+	++++++++++++++++++++++++++++++++++++++*/
 
-	$("[name=cd-dropdown]").on("change",function(){
-		var item = this.value;		
-		$('div#pub-grid').mixitup('filter',item);
-	});
+	(function(){
+		var $panel = $('#pubfilters');
+		if (!$panel.length) return;
+
+		var $list = $('#pub-grid .pitems'),
+			$items = $list.children('.item'),
+			pubs = $items.map(function(i){
+				var $el = $(this);
+				return {
+					el: this, idx: i,
+					year: parseInt($el.attr('data-year'), 10),
+					type: $el.attr('data-type'),
+					venue: $el.attr('data-venue'),
+					award: $el.attr('data-award') === 'true'
+				};
+			}).get();
+
+		var TYPES = [
+			{key: 'journal', label: 'Journal'},
+			{key: 'conference', label: 'Conference'},
+			{key: 'workshop', label: 'Workshop'},
+			{key: 'preprint', label: 'Preprint'}
+		];
+		var OTHER = '__other__';
+
+		function countBy(fn){
+			var c = {};
+			pubs.forEach(function(p){ var k = fn(p); c[k] = (c[k] || 0) + 1; });
+			return c;
+		}
+		var typeCounts = countBy(function(p){ return p.type; }),
+			venueCounts = countBy(function(p){ return p.venue; }),
+			yearCounts = countBy(function(p){ return p.year; }),
+			awardCount = pubs.filter(function(p){ return p.award; }).length;
+
+		// Venues with 2+ papers get their own chip; the rest are grouped as "Other"
+		// (preprints have an empty venue and no venue chip)
+		var mainVenues = Object.keys(venueCounts).filter(function(v){ return v && venueCounts[v] > 1; })
+			.sort(function(a, b){ return venueCounts[b] - venueCounts[a] || a.localeCompare(b); });
+		function venueKey(p){
+			if (!p.venue) return '';
+			return mainVenues.indexOf(p.venue) >= 0 ? p.venue : OTHER;
+		}
+		var otherCount = pubs.filter(function(p){ return venueKey(p) === OTHER; }).length;
+
+		var years = pubs.map(function(p){ return p.year; }),
+			minYear = Math.min.apply(null, years),
+			maxYear = Math.max.apply(null, years);
+
+		var state = {types: [], venues: [], award: false, from: minYear, to: maxYear, order: 'desc'};
+
+		function chip(group, key, label, count, extraClass, icon){
+			return $('<button type="button" class="pf-chip" aria-pressed="false">')
+				.addClass(extraClass || '')
+				.attr({'data-group': group, 'data-key': key})
+				.append(icon ? $('<i class="fa">').addClass(icon) : null)
+				.append($('<span class="pf-chip-label">').text(label))
+				.append($('<span class="pf-chip-count">').text(count));
+		}
+
+		var $types = $('#pf-types');
+		TYPES.forEach(function(t){
+			if (typeCounts[t.key]) $types.append(chip('types', t.key, t.label, typeCounts[t.key]));
+		});
+		if (awardCount) $types.append($('<span class="pf-sep" aria-hidden="true">'))
+			.append(chip('award', 'award', 'Award-winning', awardCount, 'pf-chip-award', 'fa-trophy'));
+
+		var $venues = $('#pf-venues');
+		mainVenues.forEach(function(v){ $venues.append(chip('venues', v, v, venueCounts[v])); });
+		if (otherCount) $venues.append(chip('venues', OTHER, 'Other', otherCount));
+
+		// Year histogram + dual range slider
+		var maxPerYear = Math.max.apply(null, Object.keys(yearCounts).map(function(y){ return yearCounts[y]; })),
+			$hist = $('#pf-hist');
+		function barHeight(n){ return n ? Math.max(8, Math.round(100 * n / maxPerYear)) + '%' : '0'; }
+		for (var y = minYear; y <= maxYear; y++){
+			// faint bar = all publications that year; solid bar = those matching the other filters
+			$('<button type="button" class="pf-bar">')
+				.attr('data-year', y)
+				.append($('<span class="pf-bar-all">').css('height', barHeight(yearCounts[y] || 0)))
+				.append($('<span class="pf-bar-match">'))
+				.appendTo($hist);
+		}
+		var $from = $('#pf-from'), $to = $('#pf-to');
+		$from.add($to).attr({min: minYear, max: maxYear, step: 1});
+		$from.val(minYear); $to.val(maxYear);
+
+		function matches(p, skip){
+			if (skip !== 'types' && state.types.length && state.types.indexOf(p.type) < 0) return false;
+			if (skip !== 'venues' && state.venues.length && state.venues.indexOf(venueKey(p)) < 0) return false;
+			if (skip !== 'award' && state.award && !p.award) return false;
+			if (skip !== 'years' && (p.year < state.from || p.year > state.to)) return false;
+			return true;
+		}
+
+		function isFiltered(){
+			return state.types.length || state.venues.length || state.award ||
+				state.from !== minYear || state.to !== maxYear;
+		}
+
+		// Card animation (FLIP): remaining cards glide to their new place, filtered-out
+		// cards fade out where they were, and returning cards fade in.
+		var ANIM_MS = 380, EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+			reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+			canAnimate = !reduceMotion && typeof Element.prototype.animate === 'function',
+			initialized = false;
+		pubs.forEach(function(p){ p.visible = true; p.leaving = null; });
+
+		function finishLeaving(p){
+			if (!p.leaving) return;
+			p.leaving.cancel();
+			p.leaving = null;
+			p.el.style.cssText = '';
+			p.el.classList.add('pf-hidden');
+		}
+
+		function render(){
+			var animate = canAnimate && initialized, listEl = $list[0], first = new Map();
+
+			if (animate) {
+				// where every visible card is on screen right now (mid-animation included)
+				pubs.forEach(function(p){
+					if (p.visible && !p.leaving) first.set(p, p.el.getBoundingClientRect());
+				});
+			}
+			pubs.forEach(function(p){
+				finishLeaving(p);
+				if (p.el.getAnimations) p.el.getAnimations().forEach(function(a){ a.cancel(); });
+			});
+
+			// new visibility; remember where leaving cards sit before the layout changes
+			var shown = 0, leaving = [];
+			pubs.forEach(function(p){
+				var ok = matches(p);
+				if (animate && p.visible && !ok && first.has(p)) {
+					leaving.push({p: p, top: p.el.offsetTop, left: p.el.offsetLeft, width: p.el.offsetWidth});
+				}
+				p.entering = animate && ok && !p.visible;
+				p.visible = ok;
+				if (ok) shown++;
+			});
+
+			// order + show/hide
+			var sorted = pubs.slice().sort(function(a, b){
+				return state.order === 'desc' ? (b.year - a.year) || (a.idx - b.idx)
+				                              : (a.year - b.year) || (a.idx - b.idx);
+			});
+			var frag = document.createDocumentFragment();
+			sorted.forEach(function(p){ frag.appendChild(p.el); });
+			$list.find('#pf-empty').after(frag);
+			pubs.forEach(function(p){ p.el.classList.toggle('pf-hidden', !p.visible); });
+
+			if (animate) {
+				// leaving cards: lift out of the flow at their old spot and fade away
+				leaving.forEach(function(l){
+					var el = l.p.el;
+					el.classList.remove('pf-hidden');
+					el.style.cssText = 'position:absolute;top:' + l.top + 'px;left:' + l.left + 'px;width:' +
+						l.width + 'px;margin:0;pointer-events:none;z-index:0;';
+					l.p.leaving = el.animate(
+						[{opacity: 1, transform: 'scale(1)'}, {opacity: 0, transform: 'scale(0.97)'}],
+						{duration: ANIM_MS * 0.6, easing: 'ease-out', fill: 'forwards'});
+					var anim = l.p.leaving, done = function(){ if (l.p.leaving === anim) finishLeaving(l.p); };
+					anim.onfinish = done;
+					setTimeout(done, ANIM_MS + 150); // in case onfinish is delayed (e.g. background tab)
+				});
+
+				var viewTop = -200, viewBottom = window.innerHeight + 200;
+				pubs.forEach(function(p){
+					if (!p.visible) return;
+					if (p.entering) {
+						p.el.animate([{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}],
+							{duration: ANIM_MS, easing: EASE, delay: ANIM_MS * 0.25, fill: 'backwards'});
+						return;
+					}
+					var a = first.get(p);
+					if (!a) return;
+					var b = p.el.getBoundingClientRect(), dy = a.top - b.top, dx = a.left - b.left;
+					// only animate cards that start or end near the viewport
+					if ((dy || dx) && Math.min(a.bottom, b.bottom) > viewTop && Math.max(a.top, b.top) < viewBottom) {
+						p.el.animate([{transform: 'translate(' + dx + 'px,' + dy + 'px)'}, {transform: 'none'}],
+							{duration: ANIM_MS, easing: EASE});
+					}
+				});
+			}
+			initialized = true;
+
+			// chips: pressed state, and dim the ones that would give no results
+			$panel.find('.pf-chip').each(function(){
+				var $c = $(this), g = $c.attr('data-group'), k = $c.attr('data-key'), on, n;
+				if (g === 'award') {
+					on = state.award;
+					n = pubs.filter(function(p){ return p.award && matches(p, 'award'); }).length;
+				} else {
+					on = state[g].indexOf(k) >= 0;
+					n = pubs.filter(function(p){
+						return (g === 'types' ? p.type === k : venueKey(p) === k) && matches(p, g);
+					}).length;
+				}
+				$c.toggleClass('active', on).attr('aria-pressed', on ? 'true' : 'false')
+				  .toggleClass('pf-dim', !on && n === 0);
+				$c.find('.pf-chip-count').text(n);
+			});
+
+			// histogram: per-year matches (ignoring the year range), highlighted inside the range
+			$hist.children().each(function(){
+				var $b = $(this), yr = parseInt($b.attr('data-year'), 10),
+					n = pubs.filter(function(p){ return p.year === yr && matches(p, 'years'); }).length,
+					label = yr + ': ' + n + (n === 1 ? ' publication' : ' publications');
+				$b.toggleClass('in-range', yr >= state.from && yr <= state.to)
+				  .attr({title: label, 'aria-label': label + '. Click to show only ' + yr})
+				  .children('.pf-bar-match').css('height', barHeight(n));
+			});
+
+			// slider fill + labels under the handles (merged when the handles are close)
+			var span = maxYear - minYear || 1,
+				fromPct = 100 * (state.from - minYear) / span,
+				toPct = 100 * (state.to - minYear) / span,
+				rangeWidth = $('.pf-range').width() || 1,
+				close = (toPct - fromPct) * rangeWidth / 100 < 44;
+			// The track is wider than the slider by one inset on each side, so a stop at
+			// fraction p sits at p*W + inset*(1-2p) along it. At either end, fill to the edge.
+			function trackPos(pct){
+				var p = pct / 100;
+				return 'calc(' + pct + '% + var(--pf-inset, 9px) * ' + (1 - 2 * p) + ')';
+			}
+			$('#pf-fill').css({
+				left: state.from === minYear ? '0' : trackPos(fromPct),
+				right: state.to === maxYear ? '0' : trackPos(100 - toPct)
+			});
+			$('#pf-from-label').text(close && state.from !== state.to ? state.from + '–' + state.to : state.from)
+				.css('left', (close ? (fromPct + toPct) / 2 : fromPct) + '%');
+			$('#pf-to-label').text(state.to).css('left', toPct + '%').prop('hidden', close);
+
+			$('#pf-count').html(isFiltered()
+				? 'Showing <strong>' + shown + '</strong> of ' + pubs.length + ' publications'
+				: '<strong>' + pubs.length + '</strong> publications');
+			$('#pf-reset').prop('hidden', !isFiltered());
+			$('#pf-empty').prop('hidden', shown !== 0);
+		}
+
+		$panel.on('click', '.pf-chip', function(){
+			var g = $(this).attr('data-group'), k = $(this).attr('data-key');
+			if (g === 'award') {
+				state.award = !state.award;
+			} else {
+				var i = state[g].indexOf(k);
+				if (i >= 0) state[g].splice(i, 1); else state[g].push(k);
+			}
+			render();
+		});
+
+		$from.on('input', function(){
+			state.from = Math.min(parseInt(this.value, 10), state.to);
+			this.value = state.from; render();
+		});
+		$to.on('input', function(){
+			state.to = Math.max(parseInt(this.value, 10), state.from);
+			this.value = state.to; render();
+		});
+
+		// Click a bar to select that single year; click it again to clear
+		$hist.on('click', '.pf-bar', function(){
+			var yr = parseInt($(this).attr('data-year'), 10);
+			if (state.from === yr && state.to === yr) { state.from = minYear; state.to = maxYear; }
+			else { state.from = yr; state.to = yr; }
+			$from.val(state.from); $to.val(state.to); render();
+		});
+
+		$panel.on('click', '.pf-sort button', function(){
+			state.order = $(this).attr('data-order');
+			$panel.find('.pf-sort button').each(function(){
+				var on = $(this).attr('data-order') === state.order;
+				$(this).toggleClass('active', on).attr('aria-pressed', on ? 'true' : 'false');
+			});
+			render();
+		});
+
+		function reset(){
+			state.types = []; state.venues = []; state.award = false;
+			state.from = minYear; state.to = maxYear;
+			$from.val(minYear); $to.val(maxYear); render();
+		}
+		$('#pf-reset').on('click', reset);
+		$list.on('click', '.pf-reset-inline', reset);
+
+		// Inset the slider by half a bar so its stops line up with the bar centres.
+		function layoutYears(){
+			var bar = $hist.children()[0];
+			if (bar) $panel[0].style.setProperty('--pf-inset', (bar.offsetWidth / 2) + 'px');
+			render();
+		}
+		$(window).on('resize', layoutYears);
+		if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutYears);
+
+		layoutYears();
+	})();
 
 	
 

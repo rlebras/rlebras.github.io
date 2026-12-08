@@ -42,13 +42,11 @@
         <script type="text/javascript" src="js/jquery.carouFredSel-6.2.1-packed.js"></script>
         
         <script type="text/javascript" src="js/modernizr.custom.63321.js"></script>
-        <script type="text/javascript" src="js/jquery.dropdownit.js"></script>
 
         <script type="text/javascript" src="js/ScrollToPlugin.min.js"></script>
 
         <script type="text/javascript" src="js/bootstrap.min.js"></script>
 
-        <script type="text/javascript" src="js/jquery.mixitup.min.js"></script>
 
         <script type="text/javascript" src="js/masonry.min.js"></script>
 
@@ -143,44 +141,37 @@
                             
                             <div class="section color-1" id="filters">
                                 <div class="section-container">
-                                    <div class="row">
-                                        
-                                        <div class="col-md-2">
-                                            <span>Filter by type</span>
+                                    <div class="pubfilters" id="pubfilters" aria-label="Filter publications">
+                                        <div class="pf-row">
+                                            <div class="pf-label" id="pf-type-label">Type</div>
+                                            <div class="pf-chips" id="pf-types" role="group" aria-labelledby="pf-type-label"></div>
                                         </div>
-                                       <div class="col-md-6">
+                                        <div class="pf-row">
+                                            <div class="pf-label" id="pf-venue-label">Venue</div>
+                                            <div class="pf-chips" id="pf-venues" role="group" aria-labelledby="pf-venue-label"></div>
                                         </div>
-                                        <div class="col-md-2">
-                                            <span>Sort by year</span>
-                                        </div>
-
-                                        <div class="col-md-3">
-                                            <select id="cd-dropdown" name="cd-dropdown" class="cd-select">
-                                                <option class="filter" value="all" selected>All types</option>
-                                                <option class="filter" value="award">Awards</option>
-                                                <option class="filter" value="jpaper">Journal Papers</option>
-                                                <option class="filter" value="cpaper">Conference Papers</option>
-                                                <option class="filter" value="AAAI">&emsp; AAAI</option>
-                                                <option class="filter" value="ACL">&emsp; ACL</option>
-                                                <option class="filter" value="EMNLP">&emsp; EMNLP</option>
-                                                <option class="filter" value="ICLR">&emsp; ICLR</option>
-                                                <option class="filter" value="ICML">&emsp; ICML</option>
-                                                <option class="filter" value="IJCAI">&emsp; IJCAI</option>
-                                                <option class="filter" value="NAACL">&emsp; NAACL</option>
-                                                <option class="filter" value="NeurIPS">&emsp; NeurIPS</option>
-                                                <!-- <option class="filter" value="bookchapter">Book Chapters</option>
-                                                <option class="filter" value="book">Books</option>
-                                                <option class="filter" value="report">Technical Reports</option> -->
-                                            </select>
-                                        </div>
-                                       <div class="col-md-5">
-                                        </div>
-                                        <div class="col-md-2" id="sort">
-                                            <div class="btn-group pull-left">
-                                                <button type="button" data-sort="data-year" data-order="desc" class="sort btn btn-default"><i class="fa fa-sort-numeric-asc"></i></button>
-                                                <button type="button" data-sort="data-year" data-order="asc" class="sort btn btn-default"><i class="fa fa-sort-numeric-desc"></i></button>
+                                        <div class="pf-row">
+                                            <div class="pf-label" id="pf-year-label">Years</div>
+                                            <div class="pf-years" role="group" aria-labelledby="pf-year-label">
+                                                <div class="pf-hist" id="pf-hist"></div>
+                                                <div class="pf-range">
+                                                    <div class="pf-track"><div class="pf-fill" id="pf-fill"></div></div>
+                                                    <input type="range" id="pf-from" aria-label="From year">
+                                                    <input type="range" id="pf-to" aria-label="To year">
+                                                </div>
+                                                <div class="pf-range-labels"><span id="pf-from-label"></span><span id="pf-to-label"></span></div>
                                             </div>
-                                        </div>    
+                                        </div>
+                                        <div class="pf-footer">
+                                            <div class="pf-count" id="pf-count" aria-live="polite"></div>
+                                            <div class="pf-actions">
+                                                <button type="button" class="pf-reset" id="pf-reset" hidden><i class="fa fa-times"></i> Reset filters</button>
+                                                <div class="pf-sort" role="group" aria-label="Sort order">
+                                                    <button type="button" data-order="desc" class="active" aria-pressed="true">Newest</button>
+                                                    <button type="button" data-order="asc" aria-pressed="false">Oldest</button>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -191,8 +182,9 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <div class="pitems">
+                                            <div class="pf-empty" id="pf-empty" hidden>No publications match these filters. <button type="button" class="pf-reset-inline">Reset filters</button></div>
                                             <!-- PUBLICATION_ITEMS:START -->
-                                            <div class="item mix cpaper arXiv" data-year="2026">
+                                            <div class="item" data-year="2026" data-type="preprint" data-venue="" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -228,7 +220,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper ICLR" data-year="2026">
+                                            <div class="item" data-year="2026" data-type="conference" data-venue="ICLR" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -264,7 +256,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper COLM Workshop on Efficient Reasoning" data-year="2026">
+                                            <div class="item" data-year="2026" data-type="workshop" data-venue="COLM" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -300,7 +292,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper arXiv" data-year="2025">
+                                            <div class="item" data-year="2025" data-type="preprint" data-venue="" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -336,7 +328,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper NeurIPS" data-year="2025">
+                                            <div class="item" data-year="2025" data-type="conference" data-venue="NeurIPS" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -372,7 +364,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper COLM" data-year="2025">
+                                            <div class="item" data-year="2025" data-type="conference" data-venue="COLM" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -408,7 +400,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper COLM" data-year="2025">
+                                            <div class="item" data-year="2025" data-type="conference" data-venue="COLM" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -444,7 +436,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper ICML" data-year="2025">
+                                            <div class="item" data-year="2025" data-type="conference" data-venue="ICML" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -481,7 +473,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix jpaper Transactions on Machine Learning Research" data-year="2025">
+                                            <div class="item" data-year="2025" data-type="journal" data-venue="TMLR" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -517,7 +509,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper ICLR" data-year="2025">
+                                            <div class="item" data-year="2025" data-type="conference" data-venue="ICLR" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -553,7 +545,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix jpaper Nature Machine Intelligence" data-year="2025">
+                                            <div class="item" data-year="2025" data-type="journal" data-venue="Nature MI" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -589,7 +581,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper arXiv" data-year="2024">
+                                            <div class="item" data-year="2024" data-type="preprint" data-venue="" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -625,7 +617,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper NAACL" data-year="2024">
+                                            <div class="item" data-year="2024" data-type="conference" data-venue="NAACL" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -674,7 +666,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper ICLR" data-year="2024">
+                                            <div class="item" data-year="2024" data-type="conference" data-venue="ICLR" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -726,7 +718,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper LREC-COLING" data-year="2024">
+                                            <div class="item" data-year="2024" data-type="conference" data-venue="LREC-COLING" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -762,7 +754,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix jpaper Transactions on Machine Learning Research award" data-year="2023">
+                                            <div class="item" data-year="2023" data-type="journal" data-venue="TMLR" data-award="true">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -799,7 +791,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper EMNLP award" data-year="2023">
+                                            <div class="item" data-year="2023" data-type="conference" data-venue="EMNLP" data-award="true">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -836,7 +828,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper EMNLP" data-year="2023">
+                                            <div class="item" data-year="2023" data-type="conference" data-venue="EMNLP" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -872,7 +864,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper EMNLP" data-year="2023">
+                                            <div class="item" data-year="2023" data-type="conference" data-venue="EMNLP" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -912,7 +904,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper NeurIPS" data-year="2023">
+                                            <div class="item" data-year="2023" data-type="conference" data-venue="NeurIPS" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -948,7 +940,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper NeurIPS" data-year="2023">
+                                            <div class="item" data-year="2023" data-type="conference" data-venue="NeurIPS" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -984,7 +976,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper ACL" data-year="2023">
+                                            <div class="item" data-year="2023" data-type="conference" data-venue="ACL" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1020,7 +1012,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper ACL" data-year="2023">
+                                            <div class="item" data-year="2023" data-type="conference" data-venue="ACL" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1056,7 +1048,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper ACL award" data-year="2023">
+                                            <div class="item" data-year="2023" data-type="conference" data-venue="ACL" data-award="true">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1110,7 +1102,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper ACL" data-year="2023">
+                                            <div class="item" data-year="2023" data-type="conference" data-venue="ACL" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1156,7 +1148,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper ACL" data-year="2023">
+                                            <div class="item" data-year="2023" data-type="conference" data-venue="ACL" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1205,7 +1197,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper CVPR" data-year="2023">
+                                            <div class="item" data-year="2023" data-type="conference" data-venue="CVPR" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1251,7 +1243,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper EMNLP" data-year="2022">
+                                            <div class="item" data-year="2022" data-type="conference" data-venue="EMNLP" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1287,7 +1279,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper EMNLP" data-year="2022">
+                                            <div class="item" data-year="2022" data-type="conference" data-venue="EMNLP" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1323,7 +1315,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper EMNLP" data-year="2022">
+                                            <div class="item" data-year="2022" data-type="conference" data-venue="EMNLP" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1359,7 +1351,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper NAACL award" data-year="2022">
+                                            <div class="item" data-year="2022" data-type="conference" data-venue="NAACL" data-award="true">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1396,7 +1388,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper NAACL" data-year="2022">
+                                            <div class="item" data-year="2022" data-type="conference" data-venue="NAACL" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1432,7 +1424,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper NAACL" data-year="2022">
+                                            <div class="item" data-year="2022" data-type="conference" data-venue="NAACL" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1468,7 +1460,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper NAACL" data-year="2022">
+                                            <div class="item" data-year="2022" data-type="conference" data-venue="NAACL" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1504,7 +1496,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper ACL" data-year="2022">
+                                            <div class="item" data-year="2022" data-type="conference" data-venue="ACL" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1540,7 +1532,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix jpaper Communications of the ACM" data-year="2021">
+                                            <div class="item" data-year="2021" data-type="journal" data-venue="CACM" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1573,7 +1565,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper EMNLP" data-year="2021">
+                                            <div class="item" data-year="2021" data-type="conference" data-venue="EMNLP" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1609,7 +1601,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper EMNLP" data-year="2021">
+                                            <div class="item" data-year="2021" data-type="conference" data-venue="EMNLP" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1645,7 +1637,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper EMNLP" data-year="2021">
+                                            <div class="item" data-year="2021" data-type="conference" data-venue="EMNLP" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1681,7 +1673,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper AKBC" data-year="2021">
+                                            <div class="item" data-year="2021" data-type="conference" data-venue="AKBC" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1717,7 +1709,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper NeurIPS" data-year="2021">
+                                            <div class="item" data-year="2021" data-type="conference" data-venue="NeurIPS" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1753,7 +1745,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper NeurIPS" data-year="2021">
+                                            <div class="item" data-year="2021" data-type="conference" data-venue="NeurIPS" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1791,7 +1783,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper NAACL" data-year="2021">
+                                            <div class="item" data-year="2021" data-type="conference" data-venue="NAACL" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1827,7 +1819,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper AAAI" data-year="2021">
+                                            <div class="item" data-year="2021" data-type="conference" data-venue="AAAI" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1865,7 +1857,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper AAAI" data-year="2021">
+                                            <div class="item" data-year="2021" data-type="conference" data-venue="AAAI" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1903,7 +1895,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper AAAI" data-year="2021">
+                                            <div class="item" data-year="2021" data-type="conference" data-venue="AAAI" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1941,7 +1933,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper AAAI" data-year="2021">
+                                            <div class="item" data-year="2021" data-type="conference" data-venue="AAAI" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -1977,7 +1969,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper AAAI" data-year="2021">
+                                            <div class="item" data-year="2021" data-type="conference" data-venue="AAAI" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -2015,7 +2007,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper EMNLP" data-year="2020">
+                                            <div class="item" data-year="2020" data-type="conference" data-venue="EMNLP" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -2051,7 +2043,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper EMNLP" data-year="2020">
+                                            <div class="item" data-year="2020" data-type="conference" data-venue="EMNLP" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -2087,7 +2079,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper EMNLP" data-year="2020">
+                                            <div class="item" data-year="2020" data-type="conference" data-venue="EMNLP" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -2123,7 +2115,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper EMNLP" data-year="2020">
+                                            <div class="item" data-year="2020" data-type="conference" data-venue="EMNLP" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -2159,7 +2151,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper EMNLP" data-year="2020">
+                                            <div class="item" data-year="2020" data-type="conference" data-venue="EMNLP" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -2195,7 +2187,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper ICML" data-year="2020">
+                                            <div class="item" data-year="2020" data-type="conference" data-venue="ICML" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -2231,7 +2223,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix jpaper J Econ Behav Organ." data-year="2020">
+                                            <div class="item" data-year="2020" data-type="journal" data-venue="JEBO" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -2272,7 +2264,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper ICLR" data-year="2020">
+                                            <div class="item" data-year="2020" data-type="conference" data-venue="ICLR" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -2324,7 +2316,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper AAAI award" data-year="2020">
+                                            <div class="item" data-year="2020" data-type="conference" data-venue="AAAI" data-award="true">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -2377,7 +2369,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper AAAI" data-year="2020">
+                                            <div class="item" data-year="2020" data-type="conference" data-venue="AAAI" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -2424,7 +2416,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper EMNLP" data-year="2019">
+                                            <div class="item" data-year="2019" data-type="conference" data-venue="EMNLP" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -2472,7 +2464,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper EMNLP" data-year="2019">
+                                            <div class="item" data-year="2019" data-type="conference" data-venue="EMNLP" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -2524,7 +2516,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper NAACL" data-year="2019">
+                                            <div class="item" data-year="2019" data-type="conference" data-venue="NAACL" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -2566,7 +2558,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper AAAI" data-year="2019">
+                                            <div class="item" data-year="2019" data-type="conference" data-venue="AAAI" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -2614,7 +2606,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix jpaper AI Magazine" data-year="2018">
+                                            <div class="item" data-year="2018" data-type="journal" data-venue="AI Magazine" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -2647,7 +2639,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper EMNLP" data-year="2017">
+                                            <div class="item" data-year="2017" data-type="conference" data-venue="EMNLP" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -2691,7 +2683,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper IAAI award" data-year="2017">
+                                            <div class="item" data-year="2017" data-type="conference" data-venue="IAAI" data-award="true">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -2748,7 +2740,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper CP-AI-OR" data-year="2017">
+                                            <div class="item" data-year="2017" data-type="conference" data-venue="CPAIOR" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -2791,7 +2783,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper ACS Combinatorial Science" data-year="2017">
+                                            <div class="item" data-year="2017" data-type="journal" data-venue="ACS Comb. Sci." data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -2844,7 +2836,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper ICML" data-year="2016">
+                                            <div class="item" data-year="2016" data-type="conference" data-venue="ICML" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -2890,7 +2882,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix jpaper The VLDB Journal" data-year="2015">
+                                            <div class="item" data-year="2015" data-type="journal" data-venue="VLDB" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -2943,7 +2935,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper AAAI" data-year="2015">
+                                            <div class="item" data-year="2015" data-type="conference" data-venue="AAAI" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -2990,7 +2982,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper HCOMP" data-year="2014">
+                                            <div class="item" data-year="2014" data-type="conference" data-venue="HCOMP" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -3032,7 +3024,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper CP" data-year="2014">
+                                            <div class="item" data-year="2014" data-type="conference" data-venue="CP" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -3082,7 +3074,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper AAAI" data-year="2014">
+                                            <div class="item" data-year="2014" data-type="conference" data-venue="AAAI" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -3135,7 +3127,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper IJCAI" data-year="2013">
+                                            <div class="item" data-year="2013" data-type="conference" data-venue="IJCAI" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -3180,7 +3172,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper IJCAI" data-year="2013">
+                                            <div class="item" data-year="2013" data-type="conference" data-venue="IJCAI" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -3229,7 +3221,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper VLDB award" data-year="2013">
+                                            <div class="item" data-year="2013" data-type="conference" data-venue="VLDB" data-award="true">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -3284,7 +3276,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper AAAI" data-year="2013">
+                                            <div class="item" data-year="2013" data-type="conference" data-venue="AAAI" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -3338,7 +3330,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper AAAI" data-year="2013">
+                                            <div class="item" data-year="2013" data-type="conference" data-venue="AAAI" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -3387,7 +3379,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper SAT" data-year="2013">
+                                            <div class="item" data-year="2013" data-type="conference" data-venue="SAT" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -3431,7 +3423,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper AAAI" data-year="2012">
+                                            <div class="item" data-year="2012" data-type="conference" data-venue="AAAI" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -3481,7 +3473,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper CompSust" data-year="2012">
+                                            <div class="item" data-year="2012" data-type="conference" data-venue="CompSust" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -3538,7 +3530,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper SAT" data-year="2012">
+                                            <div class="item" data-year="2012" data-type="conference" data-venue="SAT" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -3581,7 +3573,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper CP" data-year="2011">
+                                            <div class="item" data-year="2011" data-type="conference" data-venue="CP" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             
@@ -3624,7 +3616,7 @@
                                                                                                     </div>
                                                                                                 </div>
                                                     </div>
-                                            <div class="item mix cpaper CP" data-year="2009">
+                                            <div class="item" data-year="2009" data-type="conference" data-venue="CP" data-award="false">
                                                                                                 <div class="pubmain">
                                                                                                     <div class="pubassets">
                                             

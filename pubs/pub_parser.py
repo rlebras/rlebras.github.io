@@ -128,7 +128,31 @@ conf_shortname_map = {
     'Findings of ACL': 'ACL'
 }
 
-journals = ['The VLDB Journal', 'J Econ Behav Organ.', 'Nature Machine Intelligence', 'Transactions on Machine Learning Research', 'Communications of the ACM', 'AI Magazine']
+journals = ['The VLDB Journal', 'J Econ Behav Organ.', 'Nature Machine Intelligence', 'Transactions on Machine Learning Research', 'Communications of the ACM', 'AI Magazine', 'ACS Combinatorial Science']
+
+# Short venue names used by the filter chips on the publications page.
+# Venues not listed here use getConfShortName(conf).
+venue_filter_map = {
+    'Transactions on Machine Learning Research': 'TMLR',
+    'Nature Machine Intelligence': 'Nature MI',
+    'Communications of the ACM': 'CACM',
+    'J Econ Behav Organ.': 'JEBO',
+    'The VLDB Journal': 'VLDB',
+    'ACS Combinatorial Science': 'ACS Comb. Sci.',
+    'CP-AI-OR': 'CPAIOR',
+    'COLM Workshop on Efficient Reasoning': 'COLM',
+}
+
+
+def pub_type(conf):
+    """journal | conference | workshop | preprint, for the type filter."""
+    if conf in journals:
+        return 'journal'
+    if conf == 'arXiv':
+        return 'preprint'
+    if 'workshop' in conf.lower():
+        return 'workshop'
+    return 'conference'
 
 
 def getConfName(conf, year):
@@ -180,7 +204,7 @@ def link_button(url, pdf=False):
 
 
 def writeHTML(paper, link, authors, year, conf, abstract, award, bibtex='', extra_links=(), pdf=''):
-    s='''<div class="item mix TYPEPH" data-year="YEARPH">
+    s='''<div class="item" data-year="YEARPH" data-type="PTYPEPH" data-venue="VENUEPH" data-award="AWARDFLAGPH">
                                                     <div class="pubmain">
                                                         <div class="pubassets">
 
@@ -202,12 +226,11 @@ def writeHTML(paper, link, authors, year, conf, abstract, award, bibtex='', extr
                                                     </div>
         </div>'''
     short_conf = getConfShortName(conf)
-    type = 'cpaper ' + short_conf
-    if conf in journals:
-        type = "jpaper " + short_conf
-    if award != '':
-        type = type + ' award'
-    s = s.replace('TYPEPH', type)
+    s = s.replace('PTYPEPH', pub_type(conf))
+    # Preprints have no venue chip (the "Preprint" type chip covers them)
+    venue = '' if pub_type(conf) == 'preprint' else venue_filter_map.get(conf, short_conf)
+    s = s.replace('VENUEPH', html.escape(venue))
+    s = s.replace('AWARDFLAGPH', 'true' if award else 'false')
     s = s.replace('PAPERPH', paper)
     # Buttons float right, so later links appear further left:
     # [web links] [main link] [PDF] [expand]
