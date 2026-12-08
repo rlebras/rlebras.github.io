@@ -325,6 +325,35 @@ $(document).ready(function(){
 		e.stopPropagation();
 	});
 
+	// Contact page email card: build the address only when used (kept out of the HTML)
+	$('.cc-email').each(function(){
+		var $card = $(this),
+			addr = function(){ return $card.attr('data-user') + '@' + $card.attr('data-domain'); };
+
+		$card.find('.cc-main').on('click', function(e){
+			e.preventDefault();
+			window.location.href = 'mailto:' + addr();
+		});
+
+		$card.find('.cc-copy').on('click', function(e){
+			e.preventDefault();
+			e.stopPropagation();
+			var $btn = $(this), text = addr();
+			function done(){
+				$btn.addClass('copied').find('span').text('Copied');
+				setTimeout(function(){ $btn.removeClass('copied').find('span').text('Copy'); }, 1500);
+			}
+			function fallback(){
+				var $tmp = $('<textarea>').val(text).css({position: 'fixed', top: 0, left: 0, opacity: 0}).appendTo('body');
+				$tmp[0].select();
+				try { document.execCommand('copy'); done(); } catch (err) {}
+				$tmp.remove();
+			}
+			if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+			else fallback();
+		});
+	});
+
 	// Copy a publication's BibTeX to the clipboard
 	$('div#pub-grid').on('click', '.pubbib-copy', function(e){
 		e.stopPropagation();

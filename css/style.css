@@ -1734,6 +1734,193 @@ ul.grid li a,ul.grid li img {
 	  border: none;
 }
 
+/* Contact page: a near-white band (heading + cards) on a light grey page, like the
+   filter band on the Publications page. The band is centred vertically; the extra
+   bottom padding sits it a little above the true centre. */
+#contact .pagecontents {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-height: 100vh;
+	padding-bottom: 12vh;
+	box-sizing: border-box;
+	background: #f7f7f7;
+}
+
+/* (.page .section.contact-section to override the generic ".page .section" padding) */
+.page .section.contact-section {
+	padding: 50px 0 60px;
+	background: #fcfcfc;
+}
+
+.contact-section .section-container {
+	width: 100%;
+}
+
+.contact-wrap {
+	max-width: 860px;
+	margin: 0 auto;
+}
+
+/* "Contact" heading: same style as the About page section titles */
+.section .contact-title {
+	margin-bottom: 20px;
+}
+
+/* contact cards: each card is one big clickable link */
+.contact-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 16px;
+	max-width: 860px;
+	padding: 10px 0 20px;
+}
+
+.contact-card {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 16px 18px;
+	color: #4a4c5c;
+	background: #fff;
+	border: 1px solid #e4e5f1;
+	border-radius: 10px;
+	box-shadow: 0 1px 3px rgba(40, 42, 80, 0.05);
+	transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+a.contact-card,
+a.contact-card:hover,
+a.contact-card:focus,
+.contact-card .cc-main,
+.contact-card .cc-main:hover,
+.contact-card .cc-main:focus {
+	color: inherit;
+	text-decoration: none;
+}
+
+.contact-card:hover,
+.contact-card:focus-within {
+	border-color: #7b80f3;
+	box-shadow: 0 4px 14px rgba(123, 128, 243, 0.15);
+	transform: translateY(-2px);
+}
+
+a.contact-card:focus-visible,
+.contact-card .cc-main:focus-visible,
+.contact-card .cc-copy:focus-visible {
+	outline: 2px solid #7b80f3;
+	outline-offset: 2px;
+}
+
+.cc-icon {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	font-size: 22px;
+	color: #7b80f3;
+	background: #eef0fe;
+	border-radius: 50%;
+	transition: background 0.15s, color 0.15s;
+}
+
+.contact-card:hover .cc-icon,
+.contact-card:focus-within .cc-icon {
+	color: #fff;
+	background: #7b80f3;
+}
+
+.cc-text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.cc-title {
+	font-size: 15px;
+	font-weight: 500;
+	color: #2f3140;
+}
+
+.cc-sub {
+	overflow: hidden;
+	font-size: 13px;
+	color: #8a8da3;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.cc-go {
+	margin-left: auto;
+	font-size: 20px;
+	color: #c3c5d6;
+	transition: color 0.15s, transform 0.15s;
+}
+
+.contact-card:hover .cc-go {
+	color: #7b80f3;
+	transform: translateX(2px);
+}
+
+/* email card: the whole card opens the mail client; the Copy button sits on top */
+.contact-card .cc-main {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-width: 0;
+}
+
+.contact-card .cc-main::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 10px;
+}
+
+/* Copy sits in the top-right corner, level with the short "Email" title,
+   so the address underneath gets the full width */
+.contact-card .cc-main {
+	flex: 1;
+}
+
+.contact-card .cc-copy {
+	position: absolute;
+	z-index: 1;
+	top: 16px;
+	right: 16px;
+	padding: 1px 8px;
+	font-family: 'Poppins', sans-serif;
+	font-size: 12px;
+	color: #7b80f3;
+	background: #fff;
+	border: 1px solid #7b80f3;
+	border-radius: 4px;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: background 0.15s, color 0.15s;
+}
+
+.contact-card .cc-copy:hover,
+.contact-card .cc-copy.copied {
+	color: #fff;
+	background: #7b80f3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.contact-card, .cc-go {
+		transition: none;
+	}
+
+	.contact-card:hover,
+	.contact-card:focus-within {
+		transform: none;
+	}
+}
+
 .contact-office {
 	background: #ffffff url('../img/contact-office.jpg') no-repeat;
 }
