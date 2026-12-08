@@ -1151,6 +1151,8 @@ ul.timeline li .data .text {
 	position: relative;
 	height: 22px;
 	margin: 0 var(--pf-inset, 9px);
+	cursor: pointer;
+	touch-action: pan-y; /* horizontal drags go to the slider, vertical ones still scroll */
 }
 
 /* the track extends past the thumbs' centres to the full width */
@@ -1212,7 +1214,6 @@ ul.timeline li .data .text {
 	border-radius: 50%;
 	box-shadow: 0 1px 3px rgba(40, 42, 80, 0.2);
 	cursor: grab;
-	pointer-events: auto;
 }
 
 .pf-range input[type=range]::-moz-range-thumb {
@@ -1223,19 +1224,18 @@ ul.timeline li .data .text {
 	border-radius: 50%;
 	box-shadow: 0 1px 3px rgba(40, 42, 80, 0.2);
 	cursor: grab;
-	pointer-events: auto;
 }
 
 .pf-range input[type=range]:focus {
 	outline: none;
 }
 
-.pf-range input[type=range]:hover::-webkit-slider-thumb,
+.pf-range:hover input[type=range]::-webkit-slider-thumb,
 .pf-range input[type=range]:focus-visible::-webkit-slider-thumb {
 	border-color: var(--pf-accent);
 }
 
-.pf-range input[type=range]:hover::-moz-range-thumb,
+.pf-range:hover input[type=range]::-moz-range-thumb,
 .pf-range input[type=range]:focus-visible::-moz-range-thumb {
 	border-color: var(--pf-accent);
 }

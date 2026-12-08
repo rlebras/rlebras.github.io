@@ -601,6 +601,49 @@ $(document).ready(function(){
 			this.value = state.to; render();
 		});
 
+		// Mouse/touch dragging is handled here rather than by the two native inputs
+		// (which stay for keyboard use): the closest handle follows the pointer, and when
+		// both handles sit on the same year the first move decides which one to drag.
+		var rangeEl = $panel.find('.pf-range')[0], drag = null;
+		function yearAt(clientX){
+			var r = rangeEl.getBoundingClientRect(),
+				p = Math.min(1, Math.max(0, (clientX - r.left) / (r.width || 1)));
+			return Math.round(minYear + p * (maxYear - minYear));
+		}
+		function moveHandle(which, yr){
+			if (which === 'from') yr = Math.min(yr, state.to); else yr = Math.max(yr, state.from);
+			if (state[which] === yr) return;
+			state[which] = yr;
+			(which === 'from' ? $from : $to).val(yr);
+			render();
+		}
+		rangeEl.addEventListener('pointerdown', function(e){
+			if (e.button !== undefined && e.button !== 0) return;
+			var yr = yearAt(e.clientX), which = null;
+			if (yr < state.from) which = 'from';
+			else if (yr > state.to) which = 'to';
+			else if (state.from !== state.to) which = (yr - state.from <= state.to - yr) ? 'from' : 'to';
+			// (same year on both handles and pressed on it: wait for the first move)
+			drag = {id: e.pointerId, which: which};
+			try { rangeEl.setPointerCapture(e.pointerId); } catch (err) {}
+			e.preventDefault();
+			if (which) { (which === 'from' ? $from : $to).trigger('focus'); moveHandle(which, yr); }
+		});
+		rangeEl.addEventListener('pointermove', function(e){
+			if (!drag || e.pointerId !== drag.id) return;
+			var yr = yearAt(e.clientX);
+			if (!drag.which) {
+				if (yr < state.from) drag.which = 'from';
+				else if (yr > state.to) drag.which = 'to';
+				else return;
+				(drag.which === 'from' ? $from : $to).trigger('focus');
+			}
+			moveHandle(drag.which, yr);
+		});
+		['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function(t){
+			rangeEl.addEventListener(t, function(){ drag = null; });
+		});
+
 		$panel.on('click', '.pf-sort button', function(){
 			state.order = $(this).attr('data-order');
 			$panel.find('.pf-sort button').each(function(){
