@@ -145,17 +145,36 @@ def getConfShortName(conf):
     return ret
 
 
+LINK_HOSTS = [
+    ('semanticscholar.org', 'View on Semantic Scholar'),
+    ('arxiv.org', 'View on arXiv'),
+    ('aclanthology.org', 'View on ACL Anthology'),
+    ('openreview.net', 'View on OpenReview'),
+    ('doi.org', 'View publisher page'),
+]
+
+
+def describe_link(link):
+    """Tooltip text and Font Awesome icon for a card's external link."""
+    if link.lower().split('?')[0].endswith('.pdf'):
+        return 'Download PDF', 'fa-file-pdf-o'
+    for host, label in LINK_HOSTS:
+        if host in link:
+            return label, 'fa-globe'
+    return 'View paper online', 'fa-globe'
+
+
 def writeHTML(paper, link, authors, year, conf, abstract, award, bibtex=''):
     s='''<div class="item mix TYPEPH" data-year="YEARPH">
                                                     <div class="pubmain">
                                                         <div class="pubassets">
 
-                                                            <a href="#" class="pubcollapse">
+                                                            <a href="#" class="pubcollapse" title="Show abstract and BibTeX" aria-label="Show abstract and BibTeX">
                                                                 <i class="fa fa-expand"></i>
                                                             </a>
-                                                            <a href="LINKPH" title="Download" target="_blank">
+                                                            <a href="LINKPH" title="LINKLABELPH" aria-label="LINKLABELPH" target="_blank" rel="noopener noreferrer">
 
-                                                                <i class="fa fa-external-link"></i>
+                                                                <i class="fa LINKICONPH"></i>
                                                             </a>
                                                         </div>
 
@@ -179,6 +198,9 @@ def writeHTML(paper, link, authors, year, conf, abstract, award, bibtex=''):
         type = type + ' award'
     s = s.replace('TYPEPH', type)
     s = s.replace('PAPERPH', paper)
+    link_label, link_icon = describe_link(link)
+    s = s.replace('LINKLABELPH', link_label)
+    s = s.replace('LINKICONPH', link_icon)
     s = s.replace('LINKPH', link)
     s = s.replace('AUTHORSPH', authors)
     s = s.replace('YEARPH', year)

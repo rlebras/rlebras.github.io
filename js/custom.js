@@ -324,6 +324,11 @@ $(document).ready(function(){
 		});
 	});
 
+	// External paper link: open it without also expanding/collapsing the card
+	$('div#pub-grid').on('click', '.pubassets a:not(.pubcollapse)', function(e){
+		e.stopPropagation();
+	});
+
 	// Copy a publication's BibTeX to the clipboard
 	$('div#pub-grid').on('click', '.pubbib-copy', function(e){
 		e.stopPropagation();
