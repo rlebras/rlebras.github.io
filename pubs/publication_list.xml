@@ -2027,6 +2027,22 @@ with the importance of conspicuous monitoring when managers and workers are not 
 
         <Result.Item border="none">
             <Result.Title>
+                <a href="">
+                    Human Computation for Combinatorial Materials Discovery
+                </a>
+            </Result.Title>
+            <BodySmall>
+                <strong>
+                    Ronan Le Bras, Richard Bernstein, Carla P. Gomes, Bart Selman and R. Bruce van Dover
+                </strong>
+            </BodySmall>
+            <BodySmall>NIPS Workshop (HCSCS) | 2012</BodySmall>
+            <bibkey>LeBras2012HC</bibkey>
+            <p></p>
+        </Result.Item>
+
+        <Result.Item border="none">
+            <Result.Title>
                 <a href="https://www.semanticscholar.org/paper/Constraint-Reasoning-and-Kernel-Clustering-for-Bras-Damoulas/320fa73c66c48c380756ca1ca2c8a08af5a077ad">
                     Constraint Reasoning and Kernel Clustering for Pattern Decomposition With
                     Scaling
@@ -2053,6 +2069,22 @@ with the importance of conspicuous monitoring when managers and workers are not 
                 accurate and scalable method than the few found in the literature for this complex
                 problem.
             </p>
+        </Result.Item>
+
+        <Result.Item border="none">
+            <Result.Title>
+                <a href="">
+                    Computational Thinking for Material Discovery: Bridging Constraint Reasoning and Learning
+                </a>
+            </Result.Title>
+            <BodySmall>
+                <strong>
+                    Ronan Le Bras, Theodoros Damoulas, John M. Gregoire, Ashish Sabharwal, Carla P. Gomes and R. Bruce van Dover
+                </strong>
+            </BodySmall>
+            <BodySmall>CPAIOR Workshop (CROCS) | 2010</BodySmall>
+            <bibkey>LeBras2010CT</bibkey>
+            <p></p>
         </Result.Item>
 
         <Result.Item border="none">

@@ -21,6 +21,7 @@
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
             In the LLM-as-formalizer paradigm, a large language model translates a problem into a formal program and leaves the search to a solver, gaining the solver's guarantees. Formalizers are now often reasoning models that write a long reasoning trace before the program, yet they are judged only by the program's output. We find that the trace routinely does the solver's job, assigning, testing and ruling out values until it often reaches the full answer; we call this solver-like behavior (SLB). We define an ontology of SLB over the trace, the program and its output, and use LLM judges, checked against human labels, to label 2,000 generations from three reasoning models on four constraint satisfaction datasets, each formalized in a declarative and an imperative formal language. SLB appears in 85% of traces and takes 24% of reasoning tokens, yet the program usually recomputes the answer, so the effort is redundant. The 9% of programs that inherit the trace's answer also inherit its errors, and pass output-based evaluation whenever that answer is correct. The amount of SLB is not associated with accuracy, and SLB is more common in imperative Python than in declarative Z3 or PDDL. Cautionary prompts reduce it by only a quarter, but hiding the problem's values behind placeholders, which the program receives only at run time, removes 97% of it without loss of accuracy. Formalizers should therefore be evaluated by how their programs are reached, not only by what they output.
@@ -57,6 +58,7 @@
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
             While prior work has explored whether large language models (LLMs) possess a"theory of mind"(ToM) - the ability to attribute mental states to oneself and others - there has been little work testing whether LLMs can implicitly apply such knowledge to predict behavior, or to judge whether an observed behavior is rational. Such skills are critical for appropriate interaction in social environments. We create a new dataset, SimpleTom, containing concise, diverse stories (e.g.,"The can of Pringles has moldy chips in it. Mary picks up the can in the supermarket and walks to the cashier."), each with three questions that test different degrees of ToM reasoning, asking models to predict (a) mental state ("Is Mary aware of the mold?"), (b) behavior ("Will Mary pay for the chips or report the mold?"), and (c) judgment ("Mary paid for the chips. Was that reasonable?"). To our knowledge, SimpleToM is the first dataset to systematically explore downstream reasoning requiring knowledge of mental states in realistic scenarios. Our experimental results are intriguing: While most models can reliably predict mental state on our dataset (a), they often fail to correctly predict the behavior (b), and fare even worse at judging whether given behaviors are reasonable (c), despite being correctly aware of the protagonist's mental state should make such secondary predictions obvious. We further show that we can help models do better at (b) and (c) via interventions such as reminding the model of its earlier mental state answer and mental-state-specific chain-of-thought prompting, raising the action prediction accuracies (e.g., from 49.5% to 93.5% for GPT-4o) and judgment accuracies (e.g., from 15.3% to 94.7% in GPT-4o). While this shows that models can be coaxed to perform well, it requires task-specific interventions, and the natural model performances remain low, a cautionary tale for LLM deployment.
@@ -93,6 +95,7 @@
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
             Recent work shows superior performance when using large language models (LLMs) as formalizers instead of as end-to-end solvers for symbolic reasoning problems. Given the problem description, the LLM generates a formal program that derives a solution via an external solver. We systematically investigate the formalization capability of LLMs on real-life constraint satisfaction problems on 4 benchmarks, 6 LLMs, and 2 types of formal languages. We show that LLM-as-formalizer by no means trivializes the problem but underperforms LLM-as-solver in 15 out of 24 model-dataset combinations, despite the former's verifiability and interpretability. Although the formalization space is magnitudes smaller than the search space, our scaling analysis shows that LLM-as-formalizer still drastically degrades as problem complexity increases similar to LLM-as-solver. To better understand this limitation, we observe excessive, solver-like reasoning tokens that sometimes lead to hard-coded solutions, highlighting a key challenge for improving LLM-based formalization.
@@ -129,6 +132,7 @@
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
             We introduce Olmo 3, a family of state-of-the-art, fully-open language models at the 7B and 32B parameter scales. Olmo 3 model construction targets long-context reasoning, function calling, coding, instruction following, general chat, and knowledge recall. This release includes the entire model flow, i.e., the full lifecycle of the family of models, including every stage, checkpoint, data point, and dependency used to build it. Our flagship model, Olmo 3 Think 32B, is the strongest fully-open thinking model released to-date.
@@ -165,6 +169,7 @@
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
             We present SciArena, an open and collaborative platform for evaluating foundation models on scientific literature tasks. Unlike traditional benchmarks for scientific literature understanding and synthesis, SciArena engages the research community directly, following the Chatbot Arena evaluation approach of community voting on model comparisons. By leveraging collective intelligence, SciArena offers a community-driven evaluation of model performance on open-ended scientific tasks that demand literature-grounded, long-form responses. The platform currently supports 23 open-source and proprietary foundation models and has collected over 13,000 votes from trusted researchers across diverse scientific domains. We analyze the data collected so far and confirm that the submitted questions are diverse, aligned with real-world literature needs, and that participating researchers demonstrate strong self-consistency and inter-annotator agreement in their evaluations. We discuss the results and insights based on the model ranking leaderboard. To further promote research in building model-based automated evaluation systems for literature tasks, we release SciArena-Eval, a meta-evaluation benchmark based on our collected preference data. The benchmark measures the accuracy of models in judging answer quality by comparing their pairwise assessments with human votes. Our experiments highlight the benchmark's challenges and emphasize the need for more reliable automated evaluation methods.
@@ -201,6 +206,7 @@
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
             Language model post-training is applied to refine behaviors and unlock new skills across a wide range of recent language models, but open recipes for applying these techniques lag behind proprietary ones. The underlying training data and recipes for post-training are simultaneously the most important pieces of the puzzle and the portion with the least transparency. To bridge this gap, we introduce Tulu 3, a family of fully-open state-of-the-art post-trained models, alongside its data, code, and training recipes, serving as a comprehensive guide for modern post-training techniques. Tulu 3, which builds on Llama 3.1 base models, achieves results surpassing the instruct versions of Llama 3.1, Qwen 2.5, Mistral, and even closed models such as GPT-4o-mini and Claude 3.5-Haiku. The training algorithms for our models include supervised finetuning (SFT), Direct Preference Optimization (DPO), and a novel method we call Reinforcement Learning with Verifiable Rewards (RLVR). With Tulu 3, we introduce a multi-task evaluation scheme for post-training recipes with development and unseen evaluations, standard benchmark implementations, and substantial decontamination of existing open datasets on said benchmarks. We conclude with analysis and discussion of training methods that did not reliably improve performance. In addition to the Tulu 3 model weights and demo, we release the complete recipe -- including datasets for diverse core skills, a robust toolkit for data curation and evaluation, the training code and infrastructure, and, most importantly, a detailed report for reproducing and further adapting the Tulu 3 approach to more domains.
@@ -237,6 +243,7 @@
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
             AI agents are increasingly autonomous in their interactions with human users and tools, leading to increased interactional safety risks. We present HAICOSYSTEM, a framework examining AI agent safety within diverse and complex social interactions. HAICOSYSTEM features a modular sandbox environment that simulates multi-turn interactions between human users and AI agents, where the AI agents are equipped with a variety of tools (e.g., patient management platforms) to navigate diverse scenarios (e.g., a user attempting to access other patients' profiles). To examine the safety of AI agents in these interactions, we develop a comprehensive multi-dimensional evaluation framework that uses metrics covering operational, content-related, societal, and legal risks. Through running 1840 simulations based on 92 scenarios across seven domains (e.g., healthcare, finance, education), we demonstrate that HAICOSYSTEM can emulate realistic user-AI interactions and complex tool use by AI agents. Our experiments show that state-of-the-art LLMs, both proprietary and open-sourced, exhibit safety risks in over 50\% cases, with models generally showing higher risks when interacting with simulated malicious users. Our findings highlight the ongoing challenge of building agents that can safely navigate complex interactions, particularly when faced with malicious users. To foster the AI agent safety ecosystem, we release a code platform that allows practitioners to create custom scenarios, simulate interactions, and evaluate the safety and performance of their agents.
@@ -273,6 +280,7 @@
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 We investigate the logical reasoning capabilities of large language models (LLMs) and their scalability in complex non-monotonic reasoning. To this end, we introduce ZebraLogic, a comprehensive evaluation framework for assessing LLM reasoning performance on logic grid puzzles derived from constraint satisfaction problems (CSPs). ZebraLogic enables the generation of puzzles with controllable and quantifiable complexity, facilitating a systematic study of the scaling limits of models such as Llama, o1 models, and DeepSeek-R1. By encompassing a broad range of search space complexities and diverse logical constraints, ZebraLogic provides a structured environment to evaluate reasoning under increasing difficulty.
@@ -310,6 +318,7 @@ Our results reveal a significant decline in accuracy as problem complexity grows
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Obeying precise constraints on top of multiple external attributes is a common computational problem underlying seemingly different domains, from controlled text generation to protein engineering. Existing language model (LM) controllability methods for multi-attribute constraint satisfaction often rely on specialized architectures or gradient-based classifiers, limiting their flexibility to work with arbitrary black-box evaluators and pretrained models. Current general-purpose large language models, while capable, cannot achieve fine-grained multi-attribute control over external attributes. Thus, we create Multi-Attribute Constraint Satisfaction (MACS), a generalized method capable of finetuning language models on any sequential domain to satisfy user-specified constraints on multiple external real-value attributes. Our method trains LMs as editors by sampling diverse multi-attribute edit pairs from an initial set of paraphrased outputs. During inference, LM iteratively improves upon its previous solution to satisfy constraints for all attributes by leveraging our designed constraint satisfaction reward. We additionally experiment with reward-weighted behavior cloning to further improve the constraint satisfaction rate of LMs. To evaluate our approach, we present a new Fine-grained Constraint Satisfaction (FineCS) benchmark, featuring two challenging tasks: (1) Text Style Transfer, where the goal is to simultaneously modify the sentiment and complexity of reviews, and (2) Protein Design, focusing on modulating fluorescence and stability of Green Fluorescent Proteins (GFP). Our empirical results show that MACS achieves the highest threshold satisfaction in both FineCS tasks, outperforming strong domain-specific baselines. Our work opens new avenues for generalized and real-value multi-attribute control, with implications for diverse applications spanning NLP and bioinformatics.
@@ -346,6 +355,7 @@ Our results reveal a significant decline in accuracy as problem complexity grows
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 We introduce WildBench, an automated evaluation framework designed to benchmark large language models (LLMs) using challenging, real-world user queries. WildBench consists of 1,024 tasks carefully selected from over one million human-chatbot conversation logs. For automated evaluation with WildBench, we have developed two metrics, WB-Reward and WB-Score, which are computable using advanced LLMs such as GPT-4-turbo. WildBench evaluation uses task-specific checklists to evaluate model outputs systematically and provides structured explanations that justify the scores and comparisons, resulting in more reliable and interpretable automatic judgments. WB-Reward employs fine-grained pairwise comparisons between model responses, generating five potential outcomes: much better, slightly better, slightly worse, much worse, or a tie. Unlike previous evaluations that employed a single baseline model, we selected three baseline models at varying performance levels to ensure a comprehensive pairwise evaluation. Additionally, we propose a simple method to mitigate length bias, by converting outcomes of ``slightly better/worse'' to ``tie'' if the winner response exceeds the loser one by more than $K$ characters. WB-Score evaluates the quality of model outputs individually, making it a fast and cost-efficient evaluation metric. WildBench results demonstrate a strong correlation with the human-voted Elo ratings from Chatbot Arena on hard tasks. Specifically, WB-Reward achieves a Pearson correlation of 0.98 with top-ranking models. Additionally, WB-Score reaches 0.95, surpassing both ArenaHard's 0.91 and AlpacaEval2.0's 0.89 for length-controlled win rates, as well as the 0.87 for regular win rates.
@@ -382,6 +392,7 @@ Our results reveal a significant decline in accuracy as problem complexity grows
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
             As AI systems become increasingly powerful and pervasive, there are growing concerns about machines’ morality or a lack thereof. Yet, teaching morality to machines is a formidable task, as morality remains among the most intensely debated questions in humanity, let alone for AI. Existing AI systems deployed to millions of users, however, are already making decisions loaded with moral implications, which poses a seemingly impossible challenge: teaching machines moral sense, while humanity continues to grapple with it. To explore this challenge, we introduce Delphi, an experimental framework based on deep neural networks trained directly to reason about descriptive ethical judgments, e.g., “helping a friend” is generally good, while “helping a friend spread fake news” is not. Empirical results shed novel insights on the promises and limits of machine ethics; Delphi demonstrates strong generalization capabilities in the face of novel ethical situations, while off-the-shelf neural network models exhibit markedly poor judgment including unjust biases, confirming the need for explicitly teaching machines moral sense. Yet, Delphi is not perfect, exhibiting susceptibility to pervasive biases and inconsistencies. Despite that, we demonstrate positive use cases of imperfect Delphi, including using it as a component model within other imperfect AI systems. Importantly, we interpret the operationalization of Delphi in light of prominent ethical theories, which leads us to important future research questions.
@@ -418,6 +429,7 @@ Our results reveal a significant decline in accuracy as problem complexity grows
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 While hallucinations of large language models (LLMs) prevail as a major challenge, existing evaluation benchmarks on factuality do not cover the diverse domains of knowledge that the real-world users of LLMs seek information about. To bridge this gap, we introduce WildHallucinations, a benchmark that evaluates factuality. It does so by prompting LLMs to generate information about entities mined from user-chatbot conversations in the wild. These generations are then automatically fact-checked against a systematically curated knowledge source collected from web search. Notably, half of these real-world entities do not have associated Wikipedia pages. We evaluate 118,785 generations from 15 LLMs on 7,919 entities. We find that LLMs consistently hallucinate more on entities without Wikipedia pages and exhibit varying hallucination rates across different domains. Finally, given the same base models, adding a retrieval component only slightly reduces hallucinations but does not eliminate hallucinations.
@@ -454,6 +466,7 @@ Our results reveal a significant decline in accuracy as problem complexity grows
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 We explore the creative problem-solving capabilities of modern large language models (LLMs) in a constrained setting.
@@ -503,6 +516,7 @@ Our results reveal a significant decline in accuracy as problem complexity grows
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Reinforcement Learning with Human Feedback (RLHF) is the most prominent
@@ -555,6 +569,7 @@ reward functions even when using noisy or suboptimal training data.
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Text generation with beam search has proven successful in a wide range of applications. We point out that, though largely overlooked in the literature, the commonly-used implementation of beam decoding (e.g., Hugging Face Transformers and fairseq) uses a first come, first served heuristic: it keeps a set of already completed sequences over time steps and stops when the size of this set reaches the beam size. Based on this finding, we introduce a patience factor, a simple modification to this beam decoding implementation, that generalizes the stopping criterion and provides flexibility to the depth of search. Empirical results demonstrate that adjusting this patience factor improves decoding performance of strong pretrained models on news text summarization and machine translation over diverse language pairs, with a negligible inference slowdown. Our approach only modifies one line of code and can be thus readily incorporated in any implementation. Further, we find that different versions of beam decoding result in large performance differences in summarization, demonstrating the need for clarity in specifying the beam search implementation in research work. Our code will be available upon publication.
@@ -592,6 +607,7 @@ reward functions even when using noisy or suboptimal training data.
     <div class="pubcite"><span class="label"><img src = "./img/trophy-solid.svg" alt="trophy" width="20px" height="20px"/></span> Finalist for Outstanding Certification (2 awardees and 3 finalists for TMLR'24) </div>
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Language models demonstrate both quantitative improvement and new qualitative capabilities with increasing scale. Despite their potentially transformative impact, these new capabilities are as yet poorly characterized. In order to inform future research, prepare for disruptive new model capabilities, and ameliorate socially harmful effects, it is vital that we understand the present and near-future capabilities and limitations of language models. To address this challenge, we introduce the Beyond the Imitation Game benchmark (BIG-bench). BIG-bench currently consists of 204 tasks, contributed by 450 authors across 132 institutions. Task topics are diverse, drawing problems from linguistics, childhood development, math, common-sense reasoning, biology, physics, social bias, software development, and beyond. BIG-bench focuses on tasks that are believed to be beyond the capabilities of current language models. We evaluate the behavior of OpenAI's GPT models, Google-internal dense transformer architectures, and Switch-style sparse transformers on BIG-bench, across model sizes spanning millions to hundreds of billions of parameters. In addition, a team of human expert raters performed all tasks in order to provide a strong baseline. Findings include: model performance and calibration both improve with scale, but are poor in absolute terms (and when compared with rater performance); performance is remarkably similar across model classes, though with benefits from sparsity; tasks that improve gradually and predictably commonly involve a large knowledge or memorization component, whereas tasks that exhibit "breakthrough" behavior at a critical scale often involve multiple steps or components, or brittle metrics; social bias typically increases with scale in settings with ambiguous context, but this can be improved with prompting.
@@ -629,6 +645,7 @@ reward functions even when using noisy or suboptimal training data.
     <div class="pubcite"><span class="label"><img src = "./img/trophy-solid.svg" alt="trophy" width="20px" height="20px"/></span> Outstanding Paper Award (26 out of 4,909 submitted papers) </div>
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 We present SODA: the first publicly available, million-scale high-quality social dialogue dataset. In contrast to most existing crowdsourced, small-scale dialogue corpora, we distill 1.5M socially-grounded dialogues from a large language model (InstructGPT; Ouyang et al., 2022). Dialogues are distilled by contextualizing social commonsense knowledge from a knowledge graph (Atomic10x; West et al., 2022). Human evaluation shows that dialogues in SODA are more consistent, specific, and (surprisingly) natural than those in prior human-authored datasets. Using SODA, we train COSMO: a generalizable conversation model that is significantly more natural and consistent on unseen datasets than best-performing conversation models (e.g., GODEL, BlenderBot-1, Koala, Vicuna). Experiments reveal COSMO is sometimes even preferred to the original human-written gold responses. Additionally, our results shed light on the distinction between knowledge-enriched conversations and natural social chitchats. We make our data, models, and code public.
@@ -665,6 +682,7 @@ reward functions even when using noisy or suboptimal training data.
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Theory of Mind (ToM) evaluations currently focus on testing models using passive narratives that inherently lack interactivity. We introduce FANToM, a benchmark for assessing ToM in information-asymmetric conversational contexts through question answering. We show FANToM is challenging for state-of-the-art large language models, performing significantly worse than humans even when using chain-of-thought reasoning or fine-tuning.
@@ -701,6 +719,7 @@ reward functions even when using noisy or suboptimal training data.
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 We present NovaCOMET, an open commonsense knowledge model, that combines the best aspects of knowledge and general task models. Compared to previous knowledge models, NovaCOMET allows open-format relations enabling direct application to reasoning tasks; compared to general task models like Flan-T5, it explicitly centers knowledge, enabling superior performance for commonsense reasoning.
@@ -741,6 +760,7 @@ The resulting generation model, optionally augmented with human annotation, matc
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Transformer large language models (LLMs) have sparked admiration for their exceptional performance on tasks that demand intricate multi-step reasoning. Yet, these models simultaneously show failures on surprisingly trivial problems. This begs the question: Are these errors incidental, or do they signal more substantial limitations? In an attempt to demystify Transformers, we investigate the limits of these models across three representative compositional tasks -- multi-digit multiplication, logic grid puzzles, and a classic dynamic programming problem. These tasks require breaking problems down into sub-steps and synthesizing these steps into a precise answer. We formulate compositional tasks as computation graphs to systematically quantify the level of complexity, and break down reasoning steps into intermediate sub-procedures. Our empirical findings suggest that Transformers solve compositional tasks by reducing multi-step compositional reasoning into linearized subgraph matching, without necessarily developing systematic problem-solving skills. To round off our empirical study, we provide theoretical arguments on abstract multi-step reasoning problems that highlight how Transformers' performance will rapidly decay with increased task complexity.
@@ -777,6 +797,7 @@ The resulting generation model, optionally augmented with human annotation, matc
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 We introduce RealTime QA, a dynamic question answering (QA) platform that announces questions and evaluates systems on a regular basis (weekly in this version). RealTime QA inquires about the current world, and QA systems need to answer questions about novel events or information. It therefore challenges static, conventional assumptions in open domain QA datasets and pursues, instantaneous applications. We build strong baseline models upon large pretrained language models, including GPT-3 and T5. Our benchmark is an ongoing effort, and this preliminary report presents real-time evaluation results over the past month. Our experimental results show that GPT-3 can often properly update its generation results, based on newly-retrieved documents, highlighting the importance of up-to-date information retrieval. Nonetheless, we find that GPT-3 tends to return outdated answers when retrieved documents do not provide sufficient information to find an answer. This suggests an important avenue for future research: can an open domain QA system identify such unanswerable cases and communicate with the user or even the retrieval module to modify the retrieval results? We hope that RealTime QA will spur progress in instantaneous applications of question answering and beyond.
@@ -813,6 +834,7 @@ The resulting generation model, optionally augmented with human annotation, matc
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Dogwhistles are coded expressions that simultaneously convey one meaning to a broad audience and a second one, often hateful or provocative, to a narrow in-group; they are deployed to evade both political repercussions and algorithmic content moderation. For example, in the sentence 'we need to end the cosmopolitan experiment,' the word 'cosmopolitan' likely means 'worldly' to many, but secretly means 'Jewish' to a select few. We present the first large-scale computational investigation of dogwhistles. We develop a typology of dogwhistles, curate the largest-to-date glossary of over 300 dogwhistles with rich contextual information and examples, and analyze their usage in historical U.S. politicians' speeches. We then assess whether a large language model (GPT-3) can identify dogwhistles and their meanings, and find that GPT-3's performance varies widely across types of dogwhistles and targeted groups. Finally, we show that harmful content containing dogwhistles avoids toxicity detection, highlighting online risks of such coded language. This work sheds light on the theoretical and applied importance of dogwhistles in both NLP and computational social science, and provides resources for future research in modeling dogwhistles and mitigating their online harms.
@@ -849,6 +871,7 @@ The resulting generation model, optionally augmented with human annotation, matc
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Commonsense capabilities of pre-trained language models dramatically improve with scale, leading many to believe that scale is the only winning recipe. But is it? Here, we investigate an alternative that a priori seems impossible: can smaller language models (e.g., GPT-2) win over models that are orders of magnitude larger and better (e.g., GPT-3), if powered with novel commonsense distillation algorithms? The key intellectual challenge is to design a learning algorithm that achieve a competitive level of commonsense acquisition, without relying on the benefits of scale. In particular, we study generative models of commonsense knowledge, focusing on the task of generating generics, statements of commonsense facts about everyday concepts, e.g., birds can fly. We introduce I2D2, a novel commonsense distillation framework that loosely follows the Symbolic Knowledge Distillation of West et al. but breaks the dependence on the extreme-scale teacher model with two innovations: (1) the novel adaptation of NeuroLogic Decoding to enhance the generation quality of the weak, off-the-shelf language models, and (2) self-imitation learning to iteratively learn from the model's own enhanced commonsense acquisition capabilities. Empirical results suggest that scale is not the only way, as novel algorithms can be a promising alternative. Moreover, our study leads to a new corpus of generics, Gen-A-tomic, that is the largest and highest quality available to date.
@@ -886,6 +909,7 @@ The resulting generation model, optionally augmented with human annotation, matc
     <div class="pubcite"><span class="label"><img src = "./img/trophy-solid.svg" alt="trophy" width="20px" height="20px"/></span> Outstanding Paper Award (39 out of 1,074 accepted papers) </div>
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Design biases in NLP systems, such as performance differences for different populations, often stem from their creator’s positionality, i.e.,
@@ -939,6 +963,7 @@ NLP systems.
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Pre-trained Transformer models like T5 and BART have advanced the state of the art on a wide range of
@@ -985,6 +1010,7 @@ NLP systems.
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Despite serving as the foundation models for a wide range of NLP benchmarks, pre-trained language
@@ -1034,6 +1060,7 @@ NLP systems.
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Large language models readily adapt to novel settings, even without task-specific training data.
@@ -1080,6 +1107,7 @@ NLP systems.
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Social intelligence and Theory of Mind (T O M), i.e., the ability to reason about the different mental states, intents, and reactions of all people involved, allow humans to effectively navigate and understand everyday social interactions. As NLP systems are used in increasingly complex social situations, their ability to grasp social dynamics becomes crucial. In this work, we examine the open question of social intelligence and Theory of Mind in modern NLP systems from an empirical and theory-based perspective. We show that one of today’s largest language models (GPT-3; Brown et al., 2020) lacks this kind of social intelligence out-of-the box, using two tasks: S OCIAL IQ A (Sap et al., 2019b), which measures models’ ability to understand intents and reactions of participants of social interactions, and T O M I (Le et al., 2019), which measures whether models can infer mental states and realities of participants of situations. Our results show that models struggle substantially at these Theory of Mind tasks, with well-below-human accuracies of 55% and 60% on S OCIAL IQ A and T O M I , respectively. To conclude, we draw on theories from pragmatics to contextualize this shortcoming of large language models, by examining the limitations stemming from their data, neural archi-tecture, and training paradigms. Challenging the prevalent narrative that only scale is needed, we posit that person-centric NLP approaches might be more effective towards neural Theory of Mind.
@@ -1116,6 +1144,7 @@ NLP systems.
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Natural language generation technology has recently seen remarkable progress with large-scale training, and many natural language applications are now built upon a wide range of generation models. Combining diverse models may lead to further progress, but conven-tional ensembling (e.g., shallow fusion) requires that they share vocabulary/tokenization schemes. We introduce T WIST decoding, a simple and general inference algorithm that generates text while beneﬁting from diverse models. Our method does not assume the vocabulary, tokenization or even generation order is shared. Our extensive evaluations on machine translation and scientiﬁc paper summarization demonstrate that T WIST decoding substantially outperforms each model decoded in isolation over various scenarios, including cases where domain-speciﬁc and general-purpose models are both available. T WIST decoding also consistently outperforms the popular reranking heuristic where output candidates from one model is rescored by another. We hope that our work will encourage researchers and practitioners to examine generation models collectively, not just indepen-dently, and to seek out models with complementary strengths to the currently available models.
@@ -1152,6 +1181,7 @@ NLP systems.
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Pre-trained language models (LMs) struggle with consistent reasoning; recently, prompting LMs to generate explanations that self-guide the inference has emerged as a promising direction to amend this. However, these approaches are fundamentally bounded by the correctness of explanations, which themselves are often noisy and inconsistent. In this work, we develop MAIEUTIC PROMPTING, which aims to infer a correct answer to a question even from the unreliable generations of LM. MAIEUTIC PROMPTING induces a tree of explanations abductively (e.g. X is true, because ... ) and recursively , then frames the inference as a satisﬁability problem over these explanations and their logical relations. We test MAIEUTIC PROMPTING for true/false QA on three challenging benchmarks that require complex commonsense reasoning. MAIEUTIC PROMPTING achieves up to 20% better accuracy than state-of-the-art prompting methods, and as a fully unsupervised approach, performs competitively with supervised models. We also show that MAIEUTIC PROMPTING improves robustness in inference while providing interpretable rationales.
@@ -1189,6 +1219,7 @@ NLP systems.
     <div class="pubcite"><span class="label"><img src = "./img/trophy-solid.svg" alt="trophy" width="20px" height="20px"/></span> Best Paper Award (1 out of 442 accepted papers) </div>
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 The dominant paradigm for neural text generation is left-to-right decoding from autoregressive language models. Constrained or controllable generation under complex lexical constraints, however, requires foresight to plan ahead feasible future paths. Drawing inspiration from the A* search algorithm, we propose NEUROLOGIC AFesque,1 a decoding algorithm that incorporates heuristic estimates of future cost. We develop efficient lookahead heuristics that are efficient for large-scale language models, making our method a drop-in replacement for common techniques such as beam search and top-k sampling. To enable constrained generation, we build on NEUROLOGIC decoding (Lu et al., 2021), combining its flexibility in incorporating logical constraints with AFesque estimates of future constraint satisfaction. Our approach outperforms competitive baselines on five generation tasks, and achieves new state-of-the-art performance on table-totext generation, constrained machine translation, and keyword-constrained generation. The improvements are particularly notable on tasks that require complex constraint satisfaction or in few-shot or zero-shot settings. NEUROLOGIC AFesque illustrates the power of decoding for improving and enabling new capabilities of large-scale language models.
@@ -1225,6 +1256,7 @@ NLP systems.
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 We establish a rubric-based human evaluation protocol for image captioning models. Our scoring rubrics and their definitions are carefully developed based on machineand humangenerated captions on the MSCOCO dataset. Each caption is evaluated along two main dimensions in a tradeoff (precision and recall) as well as other aspects that measure the text quality (fluency, conciseness, and inclusive language). Our evaluations demonstrate several critical problems of the current evaluation practice. Human-generated captions show substantially higher quality than machine-generated ones, especially in coverage of salient information (i.e., recall), while all automatic metrics say the opposite. Our rubric-based results reveal that CLIPScore, a recent metric that uses image features, better correlates with human judgments than conventional text-only metrics because it is more sensitive to recall. We hope that this work will promote a more transparent evaluation protocol for image captioning and its automatic metrics.
@@ -1261,6 +1293,7 @@ NLP systems.
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Natural language processing researchers have identified limitations of evaluation methodology for generation tasks, with new questions raised about the validity of automatic metrics and of crowdworker judgments. Meanwhile, efforts to improve generation models tend to focus on simple n-gram overlap metrics (e.g., BLEU, ROUGE). We argue that new advances on models and metrics should each more directly benefit and inform the other. We therefore propose a generalization of leaderboards, bidimensional leaderboards (BILLBOARDs), that simultaneously tracks progress in language generation tasks and metrics for their evaluation. Unlike conventional unidimensional leaderboards that sort submitted systems by predetermined metrics, a BILLBOARD accepts both generators and evaluation metrics as competing entries. A BILLBOARD automatically creates an ensemble metric that selects and linearly combines a few metrics based on a global analysis across generators. Further, metrics are ranked based on their correlations with human judgments. We release four BILLBOARDs for machine translation, summarization, and image captioning.1 We demonstrate that a linear ensemble of a few diverse metrics sometimes substantially outperforms existing metrics in isolation. Our mixed-effects model analysis shows that most automatic metrics, especially the reference-based ones, overrate machine over human generation, demonstrating the importance of updating metrics as generation models become stronger (and perhaps more similar to humans) in the future.
@@ -1297,6 +1330,7 @@ NLP systems.
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 The common practice for training commonsense models has gone from–human–to– corpus–to–machine: humans author commonsense knowledge graphs in order to train commonsense models. In this work, we investigate an alternative, from–machine–to–corpus– to–machine: general language models author these commonsense knowledge graphs to train commonsense models. Our study leads to a new framework, Symbolic Knowledge Distillation. As with prior art in Knowledge Distillation (Hinton et al., 2015), our approach uses larger models to teach smaller models. A key difference is that we distill knowledge symbolically–as text–in addition to the neural model. We also distill only one aspect–the commonsense of a general language model teacher, allowing the student to be a different type, a commonsense model. Altogether, we show that careful prompt engineering and a separately trained critic model allow us to selectively distill high-quality causal commonsense from GPT-3, a general language model. Empirical results demonstrate that, for the first time, a human-authored commonsense knowledge graph is surpassed by our automatically distilled variant in all three criteria: quantity, quality, and diversity. In addition, it results in a neural commonsense model that surpasses the teacher model’s commonsense capabilities despite its 100x smaller size. We apply this to the ATOMIC resource, and share our new symbolic knowledge graph and commonsense models1.
@@ -1333,6 +1367,7 @@ NLP systems.
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Despite their ability to capture large amount of knowledge during pretraining, large-scale language models often benefit from incorporating external knowledge bases, especially on commonsense reasoning tasks. This motivates us to explore how we can best leverage knowledge elicited from language models themselves. We propose generating knowledge statements directly from a language model with a generic prompt format, then selecting the knowledge which maximizes prediction probability. Despite its simplicity, this approach improves performance of both off-theshelf and finetuned language models on four commonsense reasoning tasks, improving the state-of-the-art on numerical commonsense (NumerSense), general commonsense (CommonsenseQA 2.0), and scientific commonsense (QASC) benchmarks. Notably, we find that a model’s predictions can improve when using its own generated knowledge, demonstrating the importance of symbolic knowledge representation in neural reasoning processes.
@@ -1366,6 +1401,7 @@ NLP systems.
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
             Commonsense reasoning remains a major challenge in AI, and yet, recent progresses on benchmarks may seem to suggest otherwise. In particular, the recent neural language models have reported above 90% accuracy on the Winograd Schema Challenge (WSC), a commonsense benchmark originally designed to be unsolvable for statistical models that rely simply on word associations. This raises an important question---whether these models have truly acquired robust commonsense capabilities or they rely on spurious biases in the dataset that lead to an overestimation of the true capabilities of machine commonsense. To investigate this question, we introduce WinoGrande, a large-scale dataset of 44k problems, inspired by the original WSC, but adjusted to improve both the scale and the hardness of the dataset. The key steps of the dataset construction consist of (1) large-scale crowdsourcing, followed by (2) systematic bias reduction using a novel AFLITE algorithm that generalizes human-detectable word associations to machine-detectable embedding associations. Our experiments demonstrate that state-of-the-art models achieve considerably lower accuracy (59.4%-79.1%) on WINOGRANDE compared to humans (94%), confirming that the high performance on the original WSC was inflated by spurious biases in the dataset. Furthermore, we report new state-of-the-art results on five related benchmarks with emphasis on their dual implications. On the one hand, they demonstrate the effectiveness of WINOGRANDE when used as a resource for transfer learning. On the other hand, the high performance on all these benchmarks suggests the extent to which spurious biases are prevalent in all such datasets, which motivates further research on algorithmic bias reduction.
@@ -1402,6 +1438,7 @@ NLP systems.
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Image captioning has conventionally relied on reference-based automatic evaluations, where machine captions are compared against captions written by humans. This is in stark contrast to the reference-free manner in which humans assess caption quality. In this paper, we report the surprising empirical finding that CLIP (Radford et al., 2021), a cross-modal model pretrained on 400M image+caption pairs from the web, can be used for robust automatic evaluation of image captioning without the need for references. Experiments spanning several corpora demonstrate that our new reference-free metric, CLIPScore, achieves the highest correlation with human judgements, outperforming existing reference-based metrics like CIDEr and SPICE. Information gain experiments demonstrate that CLIPScore, with its tight focus on image–text compatibility, is complementary to existing reference-based metrics that emphasize text–text similarities. Thus, we also present a reference-augmented version, RefCLIPScore, which achieves even higher correlation. Beyond literal description tasks, several case studies reveal domains where CLIPScore performs well (clip-art images, alt-text rating), but also where it is relatively weaker vs reference-based metrics, e.g., news captions that require richer contextual knowledge.
@@ -1438,6 +1475,7 @@ NLP systems.
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 In social settings, much of human behavior is governed by unspoken rules of conduct. For artificial systems to be fully integrated into social environments, adherence to such norms is a central prerequisite. We investigate whether contemporary NLG models can function as behavioral priors for systems deployed in social settings by generating action hypotheses that achieve predefined goals under moral constraints. Moreover, we examine if models can anticipate likely consequences of (im)moral actions, or explain why certain actions are preferable by generating relevant norms. For this purpose, we introduce Moral Stories, a crowd-sourced dataset of structured, branching narratives for the study of grounded, goaloriented social reasoning. Finally, we propose decoding strategies that effectively combine multiple expert models to significantly improve the quality of generated actions, consequences, and norms compared to strong baselines, e.g. though abductive reasoning.
@@ -1474,6 +1512,7 @@ NLP systems.
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Scripts standardized event sequences describing typical everyday activities have been shown to help understand narratives by providing expectations, resolving ambiguity, and filling in unstated information. However, to date they have proved hard to author or extract from text. In this work, we demonstrate for the first time that pre-trained neural language models (LMs) can be be finetuned to generate high-quality scripts, at varying levels of granularity, for a wide range of everyday scenarios (e.g., bake a cake). To do this, we collected a large (6.4k), crowdsourced partially ordered scripts (named proScript), which is substantially larger than prior datasets, and developed models that generate scripts with combining language generation and structure prediction. We define two complementary tasks: (i) edge prediction: given a scenario and unordered events, organize the events into a valid (possibly partial-order) script, and (ii) script generation: given only a scenario, generate events and organize them into a (possibly partial-order) script. Our experiments show that our models perform well (e.g., F1=75.7 on task (i)), illustrating a new approach to overcoming previous barriers to script collection. We also show that there is still significant room for improvement toward human level performance. Together, our tasks, dataset, and models offer a new research direction for learning script knowledge.
@@ -1510,6 +1549,7 @@ NLP systems.
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Recently, commonsense knowledge models — pretrained language models (LM) finetuned on knowledge graph (KG) tuples — showed that considerable amounts of commonsense knowledge can be encoded in the parameters of large language models [Bosselut et al., 2019]. However, as parallel studies show that LMs are poor hypothesizers of declarative commonsense relationships [Petroni et al., 2019] on their own, it remains unclear whether this knowledge is learned during pretraining or from fine-tuning on KG examples. To investigate this question, we train commonsense knowledge models in few-shot settings to study the emergence of their commonsense representation abilities. Our results show that commonsense knowledge models can rapidly adapt from limited examples, indicating that KG fine-tuning serves to learn an interface to encoded knowledge learned during pretraining. Importantly, our analysis of absolute, angular, and distributional parameter changes during few-shot fine-tuning provides novel insights into how this interface is learned.
@@ -1546,6 +1586,7 @@ NLP systems.
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Understanding and creating mathematics using natural mathematical language – the mixture of symbolic and natural language used by humans – is a challenging and important problem for driving progress in machine learning. As a step in this direction, we develop NATURALPROOFS, a largescale dataset of mathematical statements and their proofs, written in natural mathematical language. Using NATURALPROOFS, we propose a mathematical reference retrieval task that tests a system’s ability to determine the key results that appear in a proof. Large-scale sequence models excel at this task compared to classical information retrieval techniques, and benefit from language pretraining, yet their performance leaves substantial room for improvement. NATURALPROOFS opens many possibilities for future research on challenging mathematical tasks.
@@ -1582,6 +1623,7 @@ NLP systems.
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Constructing benchmarks that test the abilities of modern natural language understanding models is difficult - pre-trained language models exploit artifacts in benchmarks to achieve human parity, but still fail on adversarial examples and make errors that demonstrate a lack of common sense. In this work, we propose gamification as a framework for data construction.
@@ -1620,6 +1662,7 @@ Our best baseline, the T5-based Unicorn with 11B parameters achieves an accuracy
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Conditional text generation often requires lexical constraints, i.e., which words should or shouldn't be included in the output text. While the dominant recipe for conditional text generation has been large-scale pretrained language models that are finetuned on the task-specific training data, such models do not learn to follow the underlying constraints reliably, even when supervised with large amounts of task-specific examples. We propose NeuroLogic Decoding, a simple yet effective algorithm that enables neural language models -- supervised or not -- to generate fluent text while satisfying complex lexical constraints. Our approach is powerful yet efficient. It handles any set of lexical constraints that is expressible under predicate logic, while its asymptotic runtime is equivalent to conventional beam search. Empirical results on four benchmarks show that NeuroLogic Decoding outperforms previous approaches, including algorithms that handle a subset of our constraints. Moreover, we find that unsupervised models with NeuroLogic Decoding often outperform supervised models with conventional decoding, even when the latter is based on considerably larger networks. Our results suggest the limit of large-scale neural networks for fine-grained controllable generation and the promise of inference-time algorithms.
@@ -1656,6 +1699,7 @@ Our best baseline, the T5-based Unicorn with 11B parameters achieves an accuracy
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Recent years have brought about a renewed interest in commonsense representation and reasoning in the field of natural language understanding. The development of new commonsense knowledge graphs (CSKG) has been central to these advances as their diverse facts can be used and referenced by machine learning models for tackling new and challenging tasks. At the same time, there remain questions about the quality and coverage of these resources due to the massive scale required to comprehensively encompass general commonsense knowledge.
@@ -1694,6 +1738,7 @@ With this new goal, we propose ATOMIC 2020, a new CSKG of general-purpose common
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 As AI systems become an increasing part of people's everyday lives, it becomes ever more important that they understand people's ethical norms. Motivated by descriptive ethics, a field of study that focuses on people's descriptive judgments rather than theoretical prescriptions on morality, we investigate a novel, data-driven approach to machine ethics.
@@ -1732,6 +1777,7 @@ A key take-away of our empirical analysis is that norms are not always clean-cut
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 As AI systems become an increasing part of people's everyday lives, it becomes ever more important that they understand people's ethical norms. Motivated by descriptive ethics, a field of study that focuses on people's descriptive judgments rather than theoretical prescriptions on morality, we investigate a novel, data-driven approach to machine ethics.
@@ -1770,6 +1816,7 @@ A key take-away of our empirical analysis is that norms are not always clean-cut
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Understanding narratives requires reasoning about implicit world knowledge related to the causes, effects, and states of situations described in text. At the core of this challenge is how to access contextually relevant knowledge on demand and reason over it. In this paper, we present initial studies toward zero-shot commonsense question answering by formulating the task as inference over dynamically generated commonsense knowledge graphs. In contrast to previous studies for knowledge integration that rely on retrieval of existing knowledge from static knowledge graphs, our study requires commonsense knowledge integration where contextually relevant knowledge is often not present in existing knowledge bases. Therefore, we present a novel approach that generates contextually-relevant symbolic knowledge structures on demand using generative neural commonsense knowledge models. Empirical results on two datasets demonstrate the efficacy of our neuro-symbolic approach for dynamically constructing knowledge graphs for reasoning. Our approach achieves significant performance boosts over pretrained language models and vanilla knowledge models, all while providing interpretable reasoning paths for its predictions.
@@ -1806,6 +1853,7 @@ A key take-away of our empirical analysis is that norms are not always clean-cut
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Human understanding of narrative texts requires making commonsense inferences beyond what is stated in the text explicitly. A recent model, COMeT, can generate such inferences along several dimensions such as pre- and post-conditions, motivations, and mental-states of the participants. However, COMeT was trained on short phrases, and is therefore discourse-agnostic. When presented with each sentence of a multi-sentence narrative, it might generate inferences that are inconsistent with the rest of the narrative.
@@ -1844,6 +1892,7 @@ Using this corpus, we train PARA-COMeT, a discourse-aware model that incorporate
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Natural language understanding involves reading between the lines with implicit background knowledge. Current systems either rely on pre-trained language models as the sole implicit source of world knowledge, or resort to external knowledge bases (KBs) to incorporate additional relevant knowledge. We propose an unsupervised framework based on \emph{self-talk} as a novel alternative to multiple-choice commonsense tasks. Inspired by inquiry-based discovery learning (Bruner, 1961), our approach inquires language models with a number of information seeking questions such as "$\textit{what is the definition of ...}$" to discover additional background knowledge. Empirical results demonstrate that the self-talk procedure substantially improves the performance of zero-shot language model baselines on four out of six commonsense benchmarks, and competes with models that obtain knowledge from external KBs. While our approach improves performance on several benchmarks, the self-talk induced knowledge even when leading to correct answers is not always seen as useful by human judges, raising interesting questions about the inner-workings of pre-trained language models for commonsense reasoning.
@@ -1880,6 +1929,7 @@ Using this corpus, we train PARA-COMeT, a discourse-aware model that incorporate
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                Abductive and counterfactual reasoning, core abilities of everyday human cognition, require reasoning about what might have happened at time t, while conditioning on multiple contexts from the relative past and future. However, simultaneous incorporation of past and future contexts using generative language models (LMs) can be challenging, as they are trained either to condition only on the past context or to perform narrowly scoped text-infilling. In this paper, we propose DELOREAN, a new unsupervised decoding algorithm that can flexibly incorporate both the past and future contexts using only off-the-shelf, left-to-right language models and no supervision. The key intuition of our algorithm is incorporating the future through back-propagation, during which, we only update the internal representation of the output while fixing the model parameters. By alternating between forward and backward propagation, DELOREAN can decode the output representation that reflects both the left and right contexts. We demonstrate that our approach is general and applicable to two nonmonotonic reasoning tasks: abductive text generation and counterfactual story revision, where DELOREAN outperforms a range of unsupervised and some supervised methods, based on automatic and human evaluation.
@@ -1916,6 +1966,7 @@ Using this corpus, we train PARA-COMeT, a discourse-aware model that incorporate
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Defeasible inference is a mode of reasoning in which an inference (X is a bird, therefore X flies) may be weakened or overturned in light of new evidence (X is a penguin). Though long recognized in classical AI and philosophy, defeasible inference has not been extensively studied in the context of contemporary data-driven research on natural language inference and commonsense reasoning. We introduce Defeasible NLI (abbreviated δ-NLI), a dataset for defeasible inference in natural language. δ-NLI contains extensions to three existing inference datasets covering diverse modes of reasoning: common sense, natural language inference, and social norms. From δ-NLI, we develop both a classification and generation task for defeasible inference, and demonstrate that the generation task is much more challenging. Despite lagging human performance, however, generative models trained on this data are capable of writing sentences that weaken or strengthen a specified inference up to 68% of the time.
@@ -1952,6 +2003,7 @@ Using this corpus, we train PARA-COMeT, a discourse-aware model that incorporate
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Natural language rationales could provide intuitive, higher-level explanations that are easily understandable by humans, complementing the more broadly studied lower-level explanations based on gradients or attention weights. We present the first study focused on generating natural language rationales across several complex visual reasoning tasks: visual commonsense reasoning, visual-textual entailment, and visual question answering. The key challenge of accurate rationalization is comprehensive image understanding at all levels: not just their explicit content at the pixel level, but their contextual contents at the semantic and pragmatic levels. We present RATIONALEVT TRANSFORMER, an integrated model that learns to generate free-text rationales by combining pretrained language models with object recognition, grounded visual semantic frames, and visual commonsense graphs. Our experiments show that the base pretrained language model benefits from visual adaptation and that freetext rationalization is a promising research direction to complement model interpretability for complex visual-textual reasoning tasks.
@@ -1988,6 +2040,7 @@ Using this corpus, we train PARA-COMeT, a discourse-aware model that incorporate
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Recent advances in commonsense reasoning depend on large-scale human-annotated training data to achieve peak performance. However, manual curation of training examples is expensive and has been shown to introduce annotation artifacts that neural models can readily exploit and overfit on. We investigate G-DAUG, a novel generative data augmentation method that aims to achieve more accurate and robust learning in the low-resource setting. Our approach generates synthetic examples using pretrained language models, and selects the most informative and diverse set of examples for data augmentation. In experiments with multiple commonsense reasoning benchmarks, G-DAUG consistently outperforms existing data augmentation methods based on back-translation, and establishes a new state-of-the-art on WinoGrande, CODAH, and CommonsenseQA. Further, in addition to improvements in in-distribution accuracy, G-DAUG-augmented training also enhances out-of-distribution generalization, showing greater robustness against adversarial or perturbed examples. Our analysis demonstrates that G-DAUG produces a diverse set of fluent training examples, and that its selection and training approaches are important for performance. Our findings encourage future research toward generative data augmentation to enhance both in-distribution learning and out-of-distribution generalization.
@@ -2024,6 +2077,7 @@ Using this corpus, we train PARA-COMeT, a discourse-aware model that incorporate
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Large neural models have demonstrated human-level performance on language and vision benchmarks such as ImageNet and Stanford Natural Language Inference (SNLI). Yet, their performance degrades considerably when tested on adversarial or out-of-distribution samples. This raises the question of whether these models have learned to solve a dataset rather than the underlying task by overfitting on spurious dataset biases. We investigate one recently proposed approach, AFLite, which adversarially filters such dataset biases, as a means to mitigate the prevalent overestimation of machine performance. We provide a theoretical understanding for AFLite, by situating it in the generalized framework for optimum bias reduction. Our experiments show that as a result of the substantial reduction of these biases, models trained on the filtered datasets yield better generalization to out-of-distribution tasks, especially when the benchmarks used for training are over-populated with biased samples. We show that AFLite is broadly applicable to a variety of both real and synthetic datasets for reduction of measurable dataset biases and provide extensive supporting analyses. Finally, filtering results in a large drop in model performance (e.g., from 92% to 63% for SNLI), while human performance still remains high. Our work thus shows that such filtered datasets can pose new research challenges for robust generalization by serving as upgraded benchmarks.
@@ -2060,6 +2114,7 @@ Using this corpus, we train PARA-COMeT, a discourse-aware model that incorporate
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Credible monitoring of remote workers presents unique challenges that may reduce the benefits
@@ -2101,6 +2156,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Abductive reasoning is inference to the most plausible explanation. For example, if
@@ -2154,6 +2210,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
     <div class="pubcite"><span class="label"><img src = "./img/trophy-solid.svg" alt="trophy" width="20px" height="20px"/></span> Outstanding Paper Award (1 out of 1,591 accepted papers) </div>
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 The Winograd Schema Challenge (WSC), proposed by Levesque et al. (2011) as an
@@ -2206,6 +2263,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 To apply eyeshadow without a brush, should I use a cotton swab or a toothpick?
@@ -2253,6 +2311,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 We introduce Social IQa, the first largescale benchmark for commonsense reasoning
@@ -2301,6 +2360,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Understanding narratives requires reading between the lines, which in turn, requires
@@ -2353,6 +2413,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 We report on the SemEval 2019 task on math question answering. We provided a
@@ -2395,6 +2456,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 We present ATOMIC, an atlas of everyday commonsense reasoning, organized through
@@ -2440,6 +2502,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
             From the stone age to the bronze, iron, and modern silicon ages, the discovery and characterization of new materials has always been instrumental to humanity's development and progress. With the current pressing need to address sustainability challenges and find alternatives to fossil fuels, we look for solutions in the development of new materials that will allow for renewable energy. To discover materials with the required properties, materials scientists can perform high-throughput materials discovery, which includes rapid synthesis and characterization via X-ray diffraction (XRD) of thousands of materials. A central problem in materials discovery, the phase map identification problem, involves the determination of the crystal structure of materials from materials composition and structural characterization data. This analysis is traditionally performed mainly by hand, which can take days for a single material system. In this work we present Phase-Mapper, a solution platform that tightly integrates XRD experimentation, AI problem solving, and human intelligence for interpreting XRD patterns and inferring the crystal structures of the underlying materials. Phase-Mapper is compatible with any spectral demixing algorithm, including our novel solver, AgileFD, which is based on convolutive nonnegative matrix factorization (NMF). AgileFD allows materials scientists to rapidly interpret XRD patterns, and incorporates constraints to capture prior knowledge about the physics of the materials as well as human feedback. With our system, materials scientists have been able to interpret previously unsolvable systems of XRD data at the Department of Energy's Joint Center for Artificial Photosynthesis, including the Nb-Mn-V oxide system, which led to the discovery of new solar light absorbers and is provided as an illustrative example of AI-enabled high-throughput materials discovery.
@@ -2476,6 +2539,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 We present an approach for answering questions that span multiple sentences and
@@ -2521,6 +2585,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
     <div class="pubcite"><span class="label"><img src = "./img/trophy-solid.svg" alt="trophy" width="20px" height="20px"/></span> Innovative Application Paper Award </div>
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 High-throughput materials discovery involves the rapid synthesis, measurement, and
@@ -2574,6 +2639,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Spatially Balanced Latin Squares are combinatorial struc- tures of great importance
@@ -2620,6 +2686,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Rapid construction of phase diagrams is a central tenet of combinatorial materials
@@ -2673,6 +2740,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 The ability to represent complex high dimensional probability distributions in a
@@ -2719,6 +2787,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 An increasing number of distributed data-driven applications are moving into shared
@@ -2772,6 +2841,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Identifying important components or factors in large amounts of noisy data is a key
@@ -2819,6 +2889,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 We propose a general framework for boosting combinatorial solvers through human
@@ -2861,6 +2932,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 According to the Erdős discrepancy conjecture, for any infinite ±1 sequence, there
@@ -2911,6 +2983,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Newly-discovered materials have been central to recent technological advances. They
@@ -2964,6 +3037,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 We will show how human computation insights can be key to identifying so-called
@@ -3009,6 +3083,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 We present the first polynomial time construction procedure for generating graceful
@@ -3059,6 +3134,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
     <div class="pubcite"><span class="label"><img src = "./img/trophy-solid.svg" alt="trophy" width="20px" height="20px"/></span> Selected for the VLDB Journal Special Issue on the Best Papers of VLDB 2013 </div>
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 An increasing number of distributed data-driven applications are moving into shared
@@ -3113,6 +3189,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Our work is motivated by an important network design application in computational
@@ -3167,6 +3244,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Biodiversity underpins ecosystem goods and services and hence protecting it is key
@@ -3213,6 +3291,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Practical problems often combine real-world hard constraints with soft constraints
@@ -3260,6 +3339,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 In recent years, significant progress in the area of search, constraint
@@ -3307,6 +3387,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Combinatorial materials science involves the rapid, high-throughput synthesis,
@@ -3364,6 +3445,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 In combinatorial materials discovery, one searches for new materials with desirable
@@ -3387,6 +3469,33 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         </div>
                                                     </div>
         </div>
+<div class="item" data-year="2012" data-type="workshop" data-venue="NeurIPS" data-award="false">
+                                                    <div class="pubmain">
+                                                        <div class="pubassets">
+
+                                                            <a href="#" class="pubcollapse" title="Show BibTeX" aria-label="Show BibTeX" aria-expanded="false">
+                                                                <i class="fa fa-expand"></i>
+                                                            </a>
+                                                        </div>
+
+                                                        <h4 class="pubtitle">Human Computation for Combinatorial Materials Discovery</h4>
+                                                        <div class="pubauthor">Ronan Le Bras, Richard Bernstein, Carla P. Gomes, Bart Selman and R. Bruce van Dover</div>
+                                                        <div class="pubauthor">
+                                                        </div>
+                                                        <div class="pubcite"><span class="label label-success">NIPS Workshop (HCSCS)</span> Human Computation for Science and Computational Sustainability NIPS Workshop, NIPS Workshop (HCSCS) 2012 </div>
+                                                        
+                                                    </div>
+                                                    <div class="pubdetails">
+
+                                                        <div class="pubbib">
+                                                            <div class="pubbib-head">
+                                                                <h4>BibTeX</h4>
+                                                                <button type="button" class="pubbib-copy" aria-label="Copy BibTeX to clipboard"><i class="fa fa-clipboard"></i> <span>Copy</span></button>
+                                                            </div>
+                                                            <pre>@inproceedings{LeBras2012HC,&#10;  title     = {Human Computation for Combinatorial Materials Discovery},&#10;  author    = {Le Bras, Ronan and Bernstein, Richard and Gomes, Carla P and Selman, Bart and R. Bruce {van Dover}},&#10;  booktitle = {Proceedings of the Human Computation for Science and Computational Sustainability NIPS Workshop (HCSCS)},&#10;  year      = {2012}&#10;}</pre>
+                                                        </div>
+                                                    </div>
+        </div>
 <div class="item" data-year="2011" data-type="conference" data-venue="CP" data-award="false">
                                                     <div class="pubmain">
                                                         <div class="pubassets">
@@ -3407,6 +3516,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Motivated by an important and challenging task encountered in material discovery, we
@@ -3430,6 +3540,33 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         </div>
                                                     </div>
         </div>
+<div class="item" data-year="2010" data-type="workshop" data-venue="CPAIOR" data-award="false">
+                                                    <div class="pubmain">
+                                                        <div class="pubassets">
+
+                                                            <a href="#" class="pubcollapse" title="Show BibTeX" aria-label="Show BibTeX" aria-expanded="false">
+                                                                <i class="fa fa-expand"></i>
+                                                            </a>
+                                                        </div>
+
+                                                        <h4 class="pubtitle">Computational Thinking for Material Discovery: Bridging Constraint Reasoning and Learning</h4>
+                                                        <div class="pubauthor">Ronan Le Bras, Theodoros Damoulas, John M. Gregoire, Ashish Sabharwal, Carla P. Gomes and R. Bruce van Dover</div>
+                                                        <div class="pubauthor">
+                                                        </div>
+                                                        <div class="pubcite"><span class="label label-success">CPAIOR Workshop (CROCS)</span> International Workshop on Constraint Reasoning and Optimization for Computational Sustainability, CPAIOR Workshop (CROCS) 2010 </div>
+                                                        
+                                                    </div>
+                                                    <div class="pubdetails">
+
+                                                        <div class="pubbib">
+                                                            <div class="pubbib-head">
+                                                                <h4>BibTeX</h4>
+                                                                <button type="button" class="pubbib-copy" aria-label="Copy BibTeX to clipboard"><i class="fa fa-clipboard"></i> <span>Copy</span></button>
+                                                            </div>
+                                                            <pre>@inproceedings{LeBras2010CT,&#10;  title     = {Computational Thinking for Material Discovery: Bridging Constraint Reasoning and Learning},&#10;  author    = {Le Bras, Ronan and Damoulas, Theodoros and Gregoire, John M. and Sabharwal, Ashish and Gomes, Carla P. and van Dover, R. Bruce},&#10;  booktitle = {Proceedings of the 2nd International Workshop on Constraint Reasoning and Optimization for Computational Sustainability (CROCS)},&#10;  year      = {2010}&#10;}</pre>
+                                                        </div>
+                                                    </div>
+        </div>
 <div class="item" data-year="2009" data-type="conference" data-venue="CP" data-award="false">
                                                     <div class="pubmain">
                                                         <div class="pubassets">
@@ -3450,6 +3587,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
                                                         
                                                     </div>
                                                     <div class="pubdetails">
+
                                                         <h4>Abstract</h4>
                                                         <p>
                 Accurately estimating the distribution of solutions to a problem , should such

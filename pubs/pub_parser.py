@@ -119,6 +119,8 @@ conf_fullname_map = {
     'SemEval-NAACL': 'North American Chapter of the Association for Computational Linguistics',
     'The VLDB Journal': 'The International Journall on Very Large Data Bases',
     'VLDB': 'International Conference on Very Large Data Bases',
+    'NIPS Workshop (HCSCS)': 'Human Computation for Science and Computational Sustainability NIPS Workshop',
+    'CPAIOR Workshop (CROCS)': 'International Workshop on Constraint Reasoning and Optimization for Computational Sustainability',
 }
 
 conf_shortname_map = {
@@ -141,6 +143,8 @@ venue_filter_map = {
     'ACS Combinatorial Science': 'ACS Comb. Sci.',
     'CP-AI-OR': 'CPAIOR',
     'COLM Workshop on Efficient Reasoning': 'COLM',
+    'NIPS Workshop (HCSCS)': 'NeurIPS',
+    'CPAIOR Workshop (CROCS)': 'CPAIOR',
 }
 
 
@@ -221,8 +225,7 @@ def writeHTML(paper, link, authors, year, conf, abstract, award, bibtex='', extr
                                                         AWARDPH
                                                     </div>
                                                     <div class="pubdetails">
-                                                        <h4>Abstract</h4>
-                                                        <p>ABSTRACTPH</p>BIBTEXPH
+ABSTRACTPHBIBTEXPH
                                                     </div>
         </div>'''
     short_conf = getConfShortName(conf)
@@ -234,13 +237,19 @@ def writeHTML(paper, link, authors, year, conf, abstract, award, bibtex='', extr
     s = s.replace('PAPERPH', paper)
     # Buttons float right, so later links appear further left:
     # [web links] [main link] [PDF] [expand]
-    buttons = (link_button(pdf, pdf=True) if pdf else '') + ''.join(link_button(u) for u in [link, *extra_links])
+    buttons = (link_button(pdf, pdf=True) if pdf else '') + ''.join(link_button(u) for u in [link, *extra_links] if u)
     s = s.replace('LINKSPH', buttons)
     s = s.replace('AUTHORSPH', authors)
     s = s.replace('YEARPH', year)
     s = s.replace('CONFPH', short_conf)
     s = s.replace('CONFFULLPH', getConfName(conf, year))
-    s = s.replace('ABSTRACTPH', abstract)
+    # Some old workshop papers have no abstract; leave the section out instead of showing an empty one
+    abstract_html = ('''
+                                                        <h4>Abstract</h4>
+                                                        <p>''' + abstract + '</p>') if abstract.strip() else ''
+    s = s.replace('ABSTRACTPH', abstract_html)
+    if not abstract.strip():
+        s = s.replace('Show abstract and BibTeX', 'Show BibTeX')
     award_html = '''
     <div class="pubcite"><span class="label"><img src = "./img/trophy-solid.svg" alt="trophy" width="20px" height="20px"/></span> ''' + award + ' </div>'
     if award == '':
