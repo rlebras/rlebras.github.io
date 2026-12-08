@@ -1058,6 +1058,61 @@ ul.timeline li .data .text {
 	display: none;
 }
 
+/* BibTeX block inside the expanded publication card */
+.pitems .pubbib {
+	margin-top: 20px;
+}
+
+.pitems .pubbib-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 8px;
+}
+
+.pitems .pubbib-head h4 {
+	margin: 0;
+}
+
+.pitems .pubbib-copy {
+	font-family: 'Poppins', sans-serif;
+	font-size: 12px;
+	font-weight: 400;
+	color: #7b80f3;
+	background: transparent;
+	border: 1px solid #7b80f3;
+	border-radius: 4px;
+	padding: 3px 10px;
+	cursor: pointer;
+	transition: background 0.15s, color 0.15s;
+}
+
+.pitems .pubbib-copy:hover,
+.pitems .pubbib-copy:focus-visible {
+	background: #7b80f3;
+	color: #fff;
+	outline: none;
+}
+
+.pitems .pubbib-copy.copied {
+	background: #7b80f3;
+	color: #fff;
+}
+
+.pitems .pubbib pre {
+	margin: 0;
+	padding: 12px 14px;
+	font-size: 12px;
+	line-height: 1.5;
+	color: #444;
+	background: #f7f7fb;
+	border: 1px solid #ececf4;
+	border-radius: 4px;
+	white-space: pre-wrap;
+	word-break: break-word;
+	overflow-x: auto;
+}
+
 /* Gallery
  **************************************************/
 #gallery .pageheader{

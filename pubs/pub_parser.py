@@ -1,3 +1,5 @@
+import html
+import re
 from pathlib import Path
 from xml.dom import minidom
 
@@ -5,8 +7,83 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 PUBLICATION_ITEMS_PATH = ROOT_DIR / "publication_items.html"
 PUBLICATION_PAGE_PATH = ROOT_DIR / "publication.html"
 XML_PATH = Path(__file__).resolve().parent / "publication_list.xml"
+BIB_PATH = Path(__file__).resolve().parent / "pubs.bib"
 START_MARKER = "<!-- PUBLICATION_ITEMS:START -->"
 END_MARKER = "<!-- PUBLICATION_ITEMS:END -->"
+
+
+# ---------------------------------------------------------------------------
+# BibTeX: pubs.bib is shared with the CV (Overleaf), where Ronan's name is
+# bolded and awards are stored in note={\award{...}}. clean_bibtex() turns an
+# entry into plain BibTeX suitable for copy/paste from the website.
+# ---------------------------------------------------------------------------
+
+BIB_FIELD_ORDER = ['title', 'author', 'booktitle', 'journal', 'volume', 'number',
+                   'pages', 'publisher', 'institution', 'year', 'howpublished',
+                   'eprint', 'archiveprefix', 'note']
+BIB_DROP_FIELDS = {'keywords', 'language', 'numpages', 'location'}
+
+
+def _match_brace(s, i):
+    """s[i] is '{'; return the index just past its matching '}'."""
+    depth = 0
+    for j in range(i, len(s)):
+        if s[j] == '{':
+            depth += 1
+        elif s[j] == '}':
+            depth -= 1
+            if depth == 0:
+                return j + 1
+    raise ValueError("unbalanced braces in pubs.bib")
+
+
+def parse_bib(text):
+    """Minimal BibTeX reader: {key: (entry_type, [(field, value), ...])}."""
+    entries = {}
+    for m in re.finditer(r'@(\w+)\s*\{\s*([^,\s]+)\s*,', text):
+        end = _match_brace(text, text.index('{', m.start()))
+        body = text[m.end():end - 1]
+        fields, i = [], 0
+        while True:
+            fm = re.compile(r'[\s,]*(\w+)\s*=\s*').match(body, i)
+            if not fm or fm.end() >= len(body):
+                break
+            j = fm.end()
+            if body[j] == '{':
+                k = _match_brace(body, j)
+                value = body[j + 1:k - 1]
+            elif body[j] == '"':
+                k = body.index('"', j + 1) + 1
+                value = body[j + 1:k - 1]
+            else:
+                k = re.compile(r'[,}\n]|$').search(body, j).start()
+                value = body[j:k].strip()
+            fields.append((fm.group(1).lower(), ' '.join(value.split())))
+            i = k
+        entries[m.group(2)] = (m.group(1).lower(), fields)
+    return entries
+
+
+def _unbold(value):
+    value = re.sub(r'\{\\textbf\{([^{}]*)\}\}', r'\1', value)
+    value = re.sub(r'\\textbf\{([^{}]*)\}', r'\1', value)
+    return value
+
+
+def clean_bibtex(key, entry_type, fields):
+    out = {}
+    for name, value in fields:
+        if name in BIB_DROP_FIELDS or '\\award' in value:
+            continue
+        value = _unbold(value)
+        if name in ('author', 'note'):
+            value = re.sub(r'Le~Bras,\s*R(?![\w.])', 'Le Bras, Ronan', value)
+            value = value.replace('~', ' ')
+        out[name] = value
+    names = [n for n in BIB_FIELD_ORDER if n in out] + [n for n in out if n not in BIB_FIELD_ORDER]
+    width = max(len(n) for n in names)
+    lines = [f'  {n.ljust(width)} = {{{out[n]}}}' for n in names]
+    return f'@{entry_type}{{{key},\n' + ',\n'.join(lines) + '\n}'
 
 
 def getNodeText(node):
@@ -68,7 +145,7 @@ def getConfShortName(conf):
     return ret
 
 
-def writeHTML(paper, link, authors, year, conf, abstract, award):
+def writeHTML(paper, link, authors, year, conf, abstract, award, bibtex=''):
     s='''<div class="item mix TYPEPH" data-year="YEARPH">
                                                     <div class="pubmain">
                                                         <div class="pubassets">
@@ -91,7 +168,7 @@ def writeHTML(paper, link, authors, year, conf, abstract, award):
                                                     </div>
                                                     <div class="pubdetails">
                                                         <h4>Abstract</h4>
-                                                        <p>ABSTRACTPH</p>
+                                                        <p>ABSTRACTPH</p>BIBTEXPH
                                                     </div>
         </div>'''
     short_conf = getConfShortName(conf)
@@ -113,6 +190,18 @@ def writeHTML(paper, link, authors, year, conf, abstract, award):
     if award == '':
         award_html = ''
     s = s.replace('AWARDPH', award_html)
+
+    bibtex_html = ''
+    if bibtex:
+        bibtex_html = '''
+                                                        <div class="pubbib">
+                                                            <div class="pubbib-head">
+                                                                <h4>BibTeX</h4>
+                                                                <button type="button" class="pubbib-copy" aria-label="Copy BibTeX to clipboard"><i class="fa fa-clipboard"></i> <span>Copy</span></button>
+                                                            </div>
+                                                            <pre>''' + html.escape(bibtex, quote=False).replace('\n', '&#10;') + '''</pre>
+                                                        </div>'''
+    s = s.replace('BIBTEXPH', bibtex_html)
 
     return s
 
@@ -156,6 +245,7 @@ def update_publication_page(items_html):
 def parse():
     xmldoc = minidom.parse(str(XML_PATH))
     itemlist = xmldoc.getElementsByTagName('Result.Item')
+    bib = parse_bib(BIB_PATH.read_text(encoding="utf-8")) if BIB_PATH.exists() else {}
 
     generated_blocks = []
     for s in itemlist:
@@ -170,7 +260,14 @@ def parse():
         award= ''
         if len(s.getElementsByTagName('award')) > 0:
             award = clean(getNodeText(s.getElementsByTagName('award')[0]))
-        html_block = writeHTML(paper, link, authors, year, conf, abstract, award)
+        bibtex = ''
+        bibkey_nodes = s.getElementsByTagName('bibkey')
+        if bibkey_nodes:
+            key = clean(getNodeText(bibkey_nodes[0]))
+            if key not in bib:
+                raise KeyError(f"bibkey '{key}' (for '{paper}') not found in {BIB_PATH.name}")
+            bibtex = clean_bibtex(key, *bib[key])
+        html_block = writeHTML(paper, link, authors, year, conf, abstract, award, bibtex)
         print(html_block)
         generated_blocks.append(html_block)
 

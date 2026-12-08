@@ -324,6 +324,33 @@ $(document).ready(function(){
 		});
 	});
 
+	// Copy a publication's BibTeX to the clipboard
+	$('div#pub-grid').on('click', '.pubbib-copy', function(e){
+		e.stopPropagation();
+		var $btn = $(this),
+			text = $btn.closest('.pubbib').find('pre').text();
+
+		function done(){
+			$btn.addClass('copied').find('span').text('Copied');
+			setTimeout(function(){
+				$btn.removeClass('copied').find('span').text('Copy');
+			}, 1500);
+		}
+
+		function fallback(){
+			var $tmp = $('<textarea>').val(text).css({position: 'fixed', top: 0, left: 0, opacity: 0}).appendTo('body');
+			$tmp[0].select();
+			try { document.execCommand('copy'); done(); } catch (err) {}
+			$tmp.remove();
+		}
+
+		if (navigator.clipboard && window.isSecureContext) {
+			navigator.clipboard.writeText(text).then(done, fallback);
+		} else {
+			fallback();
+		}
+	});
+
 	$( '#cd-dropdown' ).dropdownit( {
 		gutter : 0
 	} );
