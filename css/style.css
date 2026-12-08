@@ -1438,25 +1438,37 @@ ul.timeline li .data .text {
 	margin-right: 10px;
 }
 
+/* card actions: plain icon buttons in the bottom-right corner */
 .pitems .pubmain .pubassets {
 	position: absolute;
-	bottom: 0;
-	right: 0;
-	background: #fafafa;
-	text-align: center;
-	border-top: 2px solid;
+	bottom: 10px;
+	right: 12px;
+	display: flex;
+	flex-direction: row-reverse; /* DOM order is expand, PDF, web; show web, PDF, expand */
+	gap: 2px;
 }
 
 .pitems .pubmain .pubassets a {
-	color: #9b9b9b;
-	padding: 5px 15px;
-	float: right;
-	font-size: 18px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	font-size: 17px;
+	color: #a3a6b8;
+	border-radius: 8px;
+	transition: background 0.15s, color 0.15s;
 }
 
 .pitems .pubmain .pubassets a:hover,.pitems .pubmain .pubassets a:focus-visible,.pitems .item.pub-open .pubmain .pubassets a.pubcollapse {
-	/*background: #03cc85;*/
-	color: #fff;
+	color: #7b80f3;
+	background: #eef0fe;
+	text-decoration: none;
+}
+
+.pitems .pubmain .pubassets a:focus-visible {
+	outline: 2px solid #7b80f3;
+	outline-offset: 1px;
 }
 
 .pitems .pubdetails {

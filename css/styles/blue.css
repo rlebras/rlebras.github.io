@@ -25,11 +25,9 @@ ul.timeline li .data {
 .cd-active.cd-dropdown ul li span:hover {
 	background: #9a9ef6;
 }
-.pitems .pubmain .pubassets {
-	border-top-color:#9a9ef6; 
-}
 .pitems .pubmain .pubassets a:hover,.pitems .pubmain .pubassets a:focus-visible,.pitems .item.pub-open .pubmain .pubassets a.pubcollapse {
-	background: #9a9ef6;
+	color: #7b80f3;
+	background: #eef0fe;
 }
 .contact-office .icon-huge, .contact-lab .icon-huge {
 	color: #9a9ef6;
