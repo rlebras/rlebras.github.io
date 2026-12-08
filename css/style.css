@@ -1071,7 +1071,6 @@ ul.timeline li .data .text {
 }
 
 .pf-chip:focus-visible,
-.pf-bar:focus-visible,
 .pf-sort button:focus-visible,
 .pf-reset:focus-visible {
 	outline: 2px solid var(--pf-accent);
@@ -1138,63 +1137,23 @@ ul.timeline li .data .text {
 }
 
 /* years: histogram + dual range slider */
+/* Neutral grey while the range covers every year; accent colour once it filters */
 .pf-years {
+	--pf-slider: #c3c5d6;
+	--pf-slider-label: var(--pf-muted);
 	flex: 1;
 	min-width: 0;
 	max-width: 440px;
 }
 
-.pf-hist {
-	display: flex;
-	align-items: flex-end;
-	gap: 3px;
-	height: 44px;
-}
-
-.pf-bar {
-	position: relative;
-	flex: 1;
-	height: 100%;
-	padding: 0;
-	background: none;
-	border: 0;
-	cursor: pointer;
-}
-
-.pf-bar span {
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	border-radius: 3px 3px 0 0;
-	transition: height 0.2s, background 0.15s;
-}
-
-.pf-bar-all {
-	background: #efeff6;
-}
-
-.pf-bar-match {
-	background: #d3d5e6;
-}
-
-.pf-bar.in-range .pf-bar-match {
-	background: #9a9ef6;
-}
-
-.pf-bar:hover .pf-bar-match {
-	background: var(--pf-accent);
-}
-
-/* The slider spans from the centre of the first bar to the centre of the last
-   one (--pf-inset = half a bar, set by JS), so each year's stop sits under its bar. */
+/* --pf-inset (half a thumb) keeps the thumbs inside the track at both ends */
 .pf-range {
 	position: relative;
 	height: 22px;
 	margin: 0 var(--pf-inset, 9px);
 }
 
-/* the track extends back out to the outer edges of the first and last bars */
+/* the track extends past the thumbs' centres to the full width */
 .pf-track {
 	position: absolute;
 	left: calc(-1 * var(--pf-inset, 9px));
@@ -1205,11 +1164,17 @@ ul.timeline li .data .text {
 	border-radius: 2px;
 }
 
+.pf-years.pf-active {
+	--pf-slider: var(--pf-accent);
+	--pf-slider-label: var(--pf-accent);
+}
+
 .pf-fill {
 	position: absolute;
 	top: 0;
 	bottom: 0;
-	background: var(--pf-accent);
+	background: var(--pf-slider);
+	transition: background 0.15s;
 	border-radius: 2px;
 }
 
@@ -1243,7 +1208,7 @@ ul.timeline li .data .text {
 	height: 18px;
 	margin-top: 2px;
 	background: #fff;
-	border: 2px solid var(--pf-accent);
+	border: 2px solid var(--pf-slider);
 	border-radius: 50%;
 	box-shadow: 0 1px 3px rgba(40, 42, 80, 0.2);
 	cursor: grab;
@@ -1254,7 +1219,7 @@ ul.timeline li .data .text {
 	width: 14px;
 	height: 14px;
 	background: #fff;
-	border: 2px solid var(--pf-accent);
+	border: 2px solid var(--pf-slider);
 	border-radius: 50%;
 	box-shadow: 0 1px 3px rgba(40, 42, 80, 0.2);
 	cursor: grab;
@@ -1263,6 +1228,16 @@ ul.timeline li .data .text {
 
 .pf-range input[type=range]:focus {
 	outline: none;
+}
+
+.pf-range input[type=range]:hover::-webkit-slider-thumb,
+.pf-range input[type=range]:focus-visible::-webkit-slider-thumb {
+	border-color: var(--pf-accent);
+}
+
+.pf-range input[type=range]:hover::-moz-range-thumb,
+.pf-range input[type=range]:focus-visible::-moz-range-thumb {
+	border-color: var(--pf-accent);
 }
 
 .pf-range input[type=range]:focus-visible::-webkit-slider-thumb {
@@ -1279,7 +1254,7 @@ ul.timeline li .data .text {
 	margin: 2px var(--pf-inset, 9px) 0;
 	font-size: 12px;
 	font-weight: 500;
-	color: var(--pf-accent);
+	color: var(--pf-slider-label);
 }
 
 .pf-range-labels span {
@@ -1402,7 +1377,7 @@ ul.timeline li .data .text {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.pf-chip, .pf-bar span {
+	.pf-chip {
 		transition: none;
 	}
 }

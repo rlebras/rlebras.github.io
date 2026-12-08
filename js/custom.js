@@ -389,7 +389,6 @@ $(document).ready(function(){
 		}
 		var typeCounts = countBy(function(p){ return p.type; }),
 			venueCounts = countBy(function(p){ return p.venue; }),
-			yearCounts = countBy(function(p){ return p.year; }),
 			awardCount = pubs.filter(function(p){ return p.award; }).length;
 
 		// Venues with 2+ papers get their own chip; the rest are grouped as "Other"
@@ -432,18 +431,7 @@ $(document).ready(function(){
 		mainVenues.forEach(function(v){ $venues.append(chip('venues', v, v, venueCounts[v])); });
 		if (otherCount) $venues.append(chip('venues', OTHER, 'Other', otherCount));
 
-		// Year histogram + dual range slider
-		var maxPerYear = Math.max.apply(null, Object.keys(yearCounts).map(function(y){ return yearCounts[y]; })),
-			$hist = $('#pf-hist');
-		function barHeight(n){ return n ? Math.max(8, Math.round(100 * n / maxPerYear)) + '%' : '0'; }
-		for (var y = minYear; y <= maxYear; y++){
-			// faint bar = all publications that year; solid bar = those matching the other filters
-			$('<button type="button" class="pf-bar">')
-				.attr('data-year', y)
-				.append($('<span class="pf-bar-all">').css('height', barHeight(yearCounts[y] || 0)))
-				.append($('<span class="pf-bar-match">'))
-				.appendTo($hist);
-		}
+		// Year range: dual slider
 		var $from = $('#pf-from'), $to = $('#pf-to');
 		$from.add($to).attr({min: minYear, max: maxYear, step: 1});
 		$from.val(minYear); $to.val(maxYear);
@@ -565,16 +553,6 @@ $(document).ready(function(){
 				$c.find('.pf-chip-count').text(n);
 			});
 
-			// histogram: per-year matches (ignoring the year range), highlighted inside the range
-			$hist.children().each(function(){
-				var $b = $(this), yr = parseInt($b.attr('data-year'), 10),
-					n = pubs.filter(function(p){ return p.year === yr && matches(p, 'years'); }).length,
-					label = yr + ': ' + n + (n === 1 ? ' publication' : ' publications');
-				$b.toggleClass('in-range', yr >= state.from && yr <= state.to)
-				  .attr({title: label, 'aria-label': label + '. Click to show only ' + yr})
-				  .children('.pf-bar-match').css('height', barHeight(n));
-			});
-
 			// slider fill + labels under the handles (merged when the handles are close)
 			var span = maxYear - minYear || 1,
 				fromPct = 100 * (state.from - minYear) / span,
@@ -599,6 +577,7 @@ $(document).ready(function(){
 				? 'Showing <strong>' + shown + '</strong> of ' + pubs.length + ' publications'
 				: '<strong>' + pubs.length + '</strong> publications');
 			$('#pf-reset').prop('hidden', !isFiltered());
+			$('.pf-years').toggleClass('pf-active', state.from !== minYear || state.to !== maxYear);
 			$('#pf-empty').prop('hidden', shown !== 0);
 		}
 
@@ -622,14 +601,6 @@ $(document).ready(function(){
 			this.value = state.to; render();
 		});
 
-		// Click a bar to select that single year; click it again to clear
-		$hist.on('click', '.pf-bar', function(){
-			var yr = parseInt($(this).attr('data-year'), 10);
-			if (state.from === yr && state.to === yr) { state.from = minYear; state.to = maxYear; }
-			else { state.from = yr; state.to = yr; }
-			$from.val(state.from); $to.val(state.to); render();
-		});
-
 		$panel.on('click', '.pf-sort button', function(){
 			state.order = $(this).attr('data-order');
 			$panel.find('.pf-sort button').each(function(){
@@ -647,16 +618,14 @@ $(document).ready(function(){
 		$('#pf-reset').on('click', reset);
 		$list.on('click', '.pf-reset-inline', reset);
 
-		// Inset the slider by half a bar so its stops line up with the bar centres.
-		function layoutYears(){
-			var bar = $hist.children()[0];
-			if (bar) $panel[0].style.setProperty('--pf-inset', (bar.offsetWidth / 2) + 'px');
-			render();
-		}
-		$(window).on('resize', layoutYears);
-		if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutYears);
+		// Re-render on resize so the year labels merge/split for the new slider width
+		var resizeTimer;
+		$(window).on('resize', function(){
+			clearTimeout(resizeTimer);
+			resizeTimer = setTimeout(render, 100);
+		});
 
-		layoutYears();
+		render();
 	})();
 
 	
