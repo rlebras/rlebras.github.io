@@ -71,7 +71,7 @@
         <Result.Item border="none">
             <Result.Title>
                 <a href="https://www.semanticscholar.org/paper/SciArena%3A-An-Open-Evaluation-Platform-for-Models-in-Zhao-Zhang/c79ad5456e27af073d69a837e691aad4fc1c655d">
-                    SciArena: An Open Evaluation Platform for Foundation Models in Scientific Literature Tasks
+                    SciArena: An Open Evaluation Platform for Non-Verifiable Scientific Literature-Grounded Tasks
                 </a>
             </Result.Title>
             <BodySmall>
@@ -174,7 +174,7 @@ Our results reveal a significant decline in accuracy as problem complexity grows
         <Result.Item border="none">
             <Result.Title>
                 <a href="https://arxiv.org/abs/2110.07574">
-                    An Empirical Investigation of Machines' Capabilities for Moral Judgment with the Delphi Experiment
+                    Investigating Machine Moral Judgement through the Delphi Experiment
                 </a>
             </Result.Title>
             <BodySmall>
@@ -182,7 +182,7 @@ Our results reveal a significant decline in accuracy as problem complexity grows
                     Liwei Jiang, Jena D. Hwang, Chandra Bhagavatula, Ronan Le Bras, Jenny Liang, Jesse Dodge, Keisuke Sakaguchi, Maxwell Forbes, Jon Borchardt, Saadia Gabriel, Yulia Tsvetkov, Oren Etzioni, Maarten Sap, Regina Rini, Yejin Choi
                 </strong>
             </BodySmall>
-            <BodySmall>Nature Machine Intelligence | 2024</BodySmall>
+            <BodySmall>Nature Machine Intelligence | 2025</BodySmall>
             <p>
             As AI systems become increasingly powerful and pervasive, there are growing concerns about machines’ morality or a lack thereof. Yet, teaching morality to machines is a formidable task, as morality remains among the most intensely debated questions in humanity, let alone for AI. Existing AI systems deployed to millions of users, however, are already making decisions loaded with moral implications, which poses a seemingly impossible challenge: teaching machines moral sense, while humanity continues to grapple with it. To explore this challenge, we introduce Delphi, an experimental framework based on deep neural networks trained directly to reason about descriptive ethical judgments, e.g., “helping a friend” is generally good, while “helping a friend spread fake news” is not. Empirical results shed novel insights on the promises and limits of machine ethics; Delphi demonstrates strong generalization capabilities in the face of novel ethical situations, while off-the-shelf neural network models exhibit markedly poor judgment including unjust biases, confirming the need for explicitly teaching machines moral sense. Yet, Delphi is not perfect, exhibiting susceptibility to pervasive biases and inconsistencies. Despite that, we demonstrate positive use cases of imperfect Delphi, including using it as a component model within other imperfect AI systems. Importantly, we interpret the operationalization of Delphi in light of prominent ethical theories, which leads us to important future research questions.
             </p>
@@ -324,7 +324,7 @@ reward functions even when using noisy or suboptimal training data.
         <Result.Item border="none">
             <Result.Title>
                 <a href="https://www.semanticscholar.org/author/Ronan-Le-Bras/39227408">
-                    FANToM: A Benchmark for Analyzing Theory of Mind in Conversations
+                    FANToM: A Benchmark for Stress-testing Machine Theory of Mind in Interactions
                 </a>
             </Result.Title>
             <BodySmall>
@@ -523,7 +523,7 @@ NLP systems.
         <Result.Item border="none">
             <Result.Title>
                 <a href="https://www.semanticscholar.org/paper/Multimodal-Knowledge-Alignment-with-Reinforcement-Yu-Chung/32e3ef76772229106747613606021afc5937968a">
-                    Multimodal Knowledge Alignment with Reinforcement Learning
+                    Fusing Pre-Trained Language Models with Multimodal Prompts through Reinforcement Learning
                 </a>
             </Result.Title>
             <BodySmall>
@@ -691,6 +691,23 @@ NLP systems.
 
         <Result.Item border="none">
             <Result.Title>
+                <a href="https://doi.org/10.1145/3474381">
+                    WinoGrande: An Adversarial Winograd Schema Challenge at Scale
+                </a>
+            </Result.Title>
+            <BodySmall>
+                <strong>
+                    Keisuke Sakaguchi, Ronan Le Bras, Chandra Bhagavatula, Yejin Choi
+                </strong>
+            </BodySmall>
+            <BodySmall>Communications of the ACM | 2021</BodySmall>
+            <p>
+            Commonsense reasoning remains a major challenge in AI, and yet, recent progresses on benchmarks may seem to suggest otherwise. In particular, the recent neural language models have reported above 90% accuracy on the Winograd Schema Challenge (WSC), a commonsense benchmark originally designed to be unsolvable for statistical models that rely simply on word associations. This raises an important question---whether these models have truly acquired robust commonsense capabilities or they rely on spurious biases in the dataset that lead to an overestimation of the true capabilities of machine commonsense. To investigate this question, we introduce WinoGrande, a large-scale dataset of 44k problems, inspired by the original WSC, but adjusted to improve both the scale and the hardness of the dataset. The key steps of the dataset construction consist of (1) large-scale crowdsourcing, followed by (2) systematic bias reduction using a novel AFLITE algorithm that generalizes human-detectable word associations to machine-detectable embedding associations. Our experiments demonstrate that state-of-the-art models achieve considerably lower accuracy (59.4%-79.1%) on WINOGRANDE compared to humans (94%), confirming that the high performance on the original WSC was inflated by spurious biases in the dataset. Furthermore, we report new state-of-the-art results on five related benchmarks with emphasis on their dual implications. On the one hand, they demonstrate the effectiveness of WINOGRANDE when used as a resource for transfer learning. On the other hand, the high performance on all these benchmarks suggests the extent to which spurious biases are prevalent in all such datasets, which motivates further research on algorithmic bias reduction.
+            </p>
+        </Result.Item>
+
+        <Result.Item border="none">
+            <Result.Title>
                 <a href="https://www.semanticscholar.org/paper/CLIPScore%3A-A-Reference-free-Evaluation-Metric-for-Hessel-Holtzman/727f49d1f5f862441f56410489e86ae2d3ecd551">
                     CLIPScore: A Reference-free Evaluation Metric for Image Captioning
                 </a>
@@ -726,7 +743,7 @@ NLP systems.
         <Result.Item border="none">
             <Result.Title>
                 <a href="https://www.semanticscholar.org/paper/proScript%3A-Partially-Ordered-Scripts-Generation-via-Sakaguchi-Bhagavatula/53e161d4434576355fc5f63fe56afd8e135174b2">
-                    proScript: Partially Ordered Scripts Generation via Pre-trained Language Models
+                    proScript: Partially Ordered Scripts Generation
                 </a>
             </Result.Title>
             <BodySmall>
@@ -1242,6 +1259,23 @@ with the importance of conspicuous monitoring when managers and workers are not 
 
         <Result.Item border="none">
             <Result.Title>
+                <a href="https://doi.org/10.1609/aimag.v39i1.2785">
+                    Phase-Mapper: Accelerating Materials Discovery with AI
+                </a>
+            </Result.Title>
+            <BodySmall>
+                <strong>
+                    Junwen Bai, Yexiang Xue, Johan Bjorck, Ronan Le Bras, Brendan Rappazzo, Richard Bernstein, Santosh K. Suram, R. Bruce van Dover, John M. Gregoire, Carla P. Gomes
+                </strong>
+            </BodySmall>
+            <BodySmall>AI Magazine | 2018</BodySmall>
+            <p>
+            From the stone age to the bronze, iron, and modern silicon ages, the discovery and characterization of new materials has always been instrumental to humanity's development and progress. With the current pressing need to address sustainability challenges and find alternatives to fossil fuels, we look for solutions in the development of new materials that will allow for renewable energy. To discover materials with the required properties, materials scientists can perform high-throughput materials discovery, which includes rapid synthesis and characterization via X-ray diffraction (XRD) of thousands of materials. A central problem in materials discovery, the phase map identification problem, involves the determination of the crystal structure of materials from materials composition and structural characterization data. This analysis is traditionally performed mainly by hand, which can take days for a single material system. In this work we present Phase-Mapper, a solution platform that tightly integrates XRD experimentation, AI problem solving, and human intelligence for interpreting XRD patterns and inferring the crystal structures of the underlying materials. Phase-Mapper is compatible with any spectral demixing algorithm, including our novel solver, AgileFD, which is based on convolutive nonnegative matrix factorization (NMF). AgileFD allows materials scientists to rapidly interpret XRD patterns, and incorporates constraints to capture prior knowledge about the physics of the materials as well as human feedback. With our system, materials scientists have been able to interpret previously unsolvable systems of XRD data at the Department of Energy's Joint Center for Artificial Photosynthesis, including the Nb-Mn-V oxide system, which led to the discovery of new solar light absorbers and is provided as an illustrative example of AI-enabled high-throughput materials discovery.
+            </p>
+        </Result.Item>
+
+        <Result.Item border="none">
+            <Result.Title>
                 <a href="https://www.semanticscholar.org/paper/Beyond-Sentential-Semantic-Parsing%3A-Tackling-the-a-Hopkins-Petrescu-Prahova/c22a240d1087603664826e9aab809273ed9bff15">
                     Beyond Sentential Semantic Parsing: Tackling the Math SAT with a Cascade of Tree
                     Transducers
@@ -1515,8 +1549,7 @@ with the importance of conspicuous monitoring when managers and workers are not 
         <Result.Item border="none">
             <Result.Title>
                 <a href="https://www.semanticscholar.org/paper/Challenges-in-Materials-Discovery-Synthetic-Bras-Bernstein/d7fec52efd0f0009b73dde5456540373d6e99ff8">
-                    A Computational Challenge Problem in Materials Discovery: Synthetic Problem
-                    Generator and Real-World Datasets
+                    Challenges in Materials Discovery – Synthetic Generator and Real Datasets
                 </a>
             </Result.Title>
             <BodySmall>

@@ -51,7 +51,7 @@ conf_shortname_map = {
     'Findings of ACL': 'ACL'
 }
 
-journals = ['The VLDB Journal', 'J Econ Behav Organ.', 'Nature Machine Intelligence', 'Transactions on Machine Learning Research']
+journals = ['The VLDB Journal', 'J Econ Behav Organ.', 'Nature Machine Intelligence', 'Transactions on Machine Learning Research', 'Communications of the ACM', 'AI Magazine']
 
 
 def getConfName(conf, year):
