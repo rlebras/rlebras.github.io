@@ -1454,7 +1454,7 @@ ul.timeline li .data .text {
 	font-size: 18px;
 }
 
-.pitems .pubmain .pubassets a:hover,.pitems .pubmain .pubassets a:focus,.pitems .pubmain .pubassets a.pubcollapse {
+.pitems .pubmain .pubassets a:hover,.pitems .pubmain .pubassets a:focus-visible,.pitems .item.pub-open .pubmain .pubassets a.pubcollapse {
 	/*background: #03cc85;*/
 	color: #fff;
 }

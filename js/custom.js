@@ -311,11 +311,13 @@ $(document).ready(function(){
 			$item = $this.closest(".item");
 		if ($(e.target).closest('a.pubcollapse').length) e.preventDefault();
 
-		$item.find('div.pubdetails').slideToggle(function(){
-			$this.children("i").toggleClass('icon-collapse-alt icon-expand-alt');
-		},function(){
-			$this.children("i").toggleClass('icon-expand-alt icon-collapse-alt');
-		});
+		// Highlight the expand button and switch its icon only while the card is open
+		var open = !$item.hasClass('pub-open'),
+			label = open ? 'Hide abstract and BibTeX' : 'Show abstract and BibTeX';
+		$item.toggleClass('pub-open', open);
+		$item.find('a.pubcollapse').attr({title: label, 'aria-label': label, 'aria-expanded': open ? 'true' : 'false'})
+			.children('i').toggleClass('fa-expand', !open).toggleClass('fa-compress', open);
+		$item.find('div.pubdetails').stop(true, true).slideToggle();
 	});
 
 	// External paper link: open it without also expanding/collapsing the card
@@ -392,7 +394,11 @@ $(document).ready(function(){
 
 		// Venues with 2+ papers get their own chip; the rest are grouped as "Other"
 		// (preprints have an empty venue and no venue chip)
-		var mainVenues = Object.keys(venueCounts).filter(function(v){ return v && venueCounts[v] > 1; })
+		// Venues always grouped under "Other", even with several papers:
+		var OTHER_VENUES = ['CP', 'SAT', 'VLDB'];
+		var mainVenues = Object.keys(venueCounts).filter(function(v){
+				return v && venueCounts[v] > 1 && OTHER_VENUES.indexOf(v) < 0;
+			})
 			.sort(function(a, b){ return venueCounts[b] - venueCounts[a] || a.localeCompare(b); });
 		function venueKey(p){
 			if (!p.venue) return '';

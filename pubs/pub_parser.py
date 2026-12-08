@@ -208,7 +208,7 @@ def writeHTML(paper, link, authors, year, conf, abstract, award, bibtex='', extr
                                                     <div class="pubmain">
                                                         <div class="pubassets">
 
-                                                            <a href="#" class="pubcollapse" title="Show abstract and BibTeX" aria-label="Show abstract and BibTeX">
+                                                            <a href="#" class="pubcollapse" title="Show abstract and BibTeX" aria-label="Show abstract and BibTeX" aria-expanded="false">
                                                                 <i class="fa fa-expand"></i>
                                                             </a>LINKSPH
                                                         </div>
