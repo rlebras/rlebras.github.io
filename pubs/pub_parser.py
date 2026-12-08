@@ -151,6 +151,7 @@ LINK_HOSTS = [
     ('aclanthology.org', 'View on ACL Anthology'),
     ('openreview.net', 'View on OpenReview'),
     ('doi.org', 'View publisher page'),
+    ('sciencedirect.com', 'View on ScienceDirect'),
 ]
 
 
@@ -164,18 +165,28 @@ def describe_link(link):
     return 'View paper online', 'fa-globe'
 
 
-def writeHTML(paper, link, authors, year, conf, abstract, award, bibtex=''):
+def describe_pdf(url):
+    if 'semanticscholar.org/reader/' in url:
+        return 'Read PDF in Semantic Scholar reader', 'fa-file-pdf-o'
+    return 'Open PDF', 'fa-file-pdf-o'
+
+
+def link_button(url, pdf=False):
+    label, icon = describe_pdf(url) if pdf else describe_link(url)
+    return f'''
+                                                            <a href="{html.escape(url)}" title="{label}" aria-label="{label}" target="_blank" rel="noopener noreferrer">
+                                                                <i class="fa {icon}"></i>
+                                                            </a>'''
+
+
+def writeHTML(paper, link, authors, year, conf, abstract, award, bibtex='', extra_links=(), pdf=''):
     s='''<div class="item mix TYPEPH" data-year="YEARPH">
                                                     <div class="pubmain">
                                                         <div class="pubassets">
 
                                                             <a href="#" class="pubcollapse" title="Show abstract and BibTeX" aria-label="Show abstract and BibTeX">
                                                                 <i class="fa fa-expand"></i>
-                                                            </a>
-                                                            <a href="LINKPH" title="LINKLABELPH" aria-label="LINKLABELPH" target="_blank" rel="noopener noreferrer">
-
-                                                                <i class="fa LINKICONPH"></i>
-                                                            </a>
+                                                            </a>LINKSPH
                                                         </div>
 
                                                         <h4 class="pubtitle">PAPERPH</h4>
@@ -198,10 +209,10 @@ def writeHTML(paper, link, authors, year, conf, abstract, award, bibtex=''):
         type = type + ' award'
     s = s.replace('TYPEPH', type)
     s = s.replace('PAPERPH', paper)
-    link_label, link_icon = describe_link(link)
-    s = s.replace('LINKLABELPH', link_label)
-    s = s.replace('LINKICONPH', link_icon)
-    s = s.replace('LINKPH', link)
+    # Buttons float right, so later links appear further left:
+    # [web links] [main link] [PDF] [expand]
+    buttons = (link_button(pdf, pdf=True) if pdf else '') + ''.join(link_button(u) for u in [link, *extra_links])
+    s = s.replace('LINKSPH', buttons)
     s = s.replace('AUTHORSPH', authors)
     s = s.replace('YEARPH', year)
     s = s.replace('CONFPH', short_conf)
@@ -289,7 +300,12 @@ def parse():
             if key not in bib:
                 raise KeyError(f"bibkey '{key}' (for '{paper}') not found in {BIB_PATH.name}")
             bibtex = clean_bibtex(key, *bib[key])
-        html_block = writeHTML(paper, link, authors, year, conf, abstract, award, bibtex)
+        # Optional extra links, e.g. <weblink>https://publisher/page</weblink>
+        extra_links = [clean(getNodeText(n)) for n in s.getElementsByTagName('weblink')]
+        # Optional PDF: <pdf>https://www.semanticscholar.org/reader/ID</pdf> or a direct .pdf URL
+        pdf_nodes = s.getElementsByTagName('pdf')
+        pdf = clean(getNodeText(pdf_nodes[0])) if pdf_nodes else ''
+        html_block = writeHTML(paper, link, authors, year, conf, abstract, award, bibtex, extra_links, pdf)
         print(html_block)
         generated_blocks.append(html_block)
 
