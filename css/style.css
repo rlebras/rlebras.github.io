@@ -626,6 +626,11 @@ ul.ul-dates div.content h4,ul.ul-dates-gray div.content h4 {
 ul.ul-dates div.content p,ul.ul-dates-gray div.content p {
 	font-size: 14px;
 }
+/* Thesis committee line: sits close under the thesis line, in a softer grey */
+ul.ul-dates div.content p.edu-committee {
+	margin-top: -7px;
+	color: #b3b3b3;
+}
 
 /* ul-timeline
  **************************************************/
